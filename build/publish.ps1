@@ -75,7 +75,7 @@ function Publish-Variant {
 
     # Ship only what users need.
     Copy-Item (Join-Path $root 'LICENSE') $dir
-    Copy-Item (Join-Path $root 'README.md') $dir
+    Copy-Item (Join-Path $root 'README*.md') $dir
     return $dir
 }
 
