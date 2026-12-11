@@ -90,6 +90,34 @@ public sealed class JsonSettingsStoreTests : IDisposable
     }
 
     [Fact]
+    public void Save_ThenLoad_RoundTripsLanguageAsName()
+    {
+        // Arrange
+        var settings = new AppSettings { Language = AppLanguage.SimplifiedChinese };
+
+        // Act
+        _store.Save(settings);
+        var loaded = _store.Load();
+
+        // Assert
+        loaded.Language.Should().Be(AppLanguage.SimplifiedChinese);
+        File.ReadAllText(_path).Should().Contain("\"SimplifiedChinese\"");
+    }
+
+    [Fact]
+    public void Sanitize_UndefinedLanguage_FallsBackToSystem()
+    {
+        // Arrange
+        var settings = new AppSettings { Language = (AppLanguage)42 };
+
+        // Act
+        var result = settings.Sanitize();
+
+        // Assert
+        result.Language.Should().Be(AppLanguage.System);
+    }
+
+    [Fact]
     public void Save_ThenLoad_RoundTripsAndCreatesDirectory()
     {
         // Arrange

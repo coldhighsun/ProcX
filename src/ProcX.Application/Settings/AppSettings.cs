@@ -25,6 +25,32 @@ public enum AppTheme
 }
 
 /// <summary>
+/// The display language of the application.
+/// </summary>
+public enum AppLanguage
+{
+    /// <summary>
+    /// Follow the Windows display language.
+    /// </summary>
+    System,
+
+    /// <summary>
+    /// English.
+    /// </summary>
+    English,
+
+    /// <summary>
+    /// Simplified Chinese.
+    /// </summary>
+    SimplifiedChinese,
+
+    /// <summary>
+    /// Traditional Chinese.
+    /// </summary>
+    TraditionalChinese,
+}
+
+/// <summary>
 /// User preferences persisted between runs.
 /// </summary>
 public sealed record AppSettings
@@ -33,6 +59,11 @@ public sealed record AppSettings
     /// Gets the color theme.
     /// </summary>
     public AppTheme Theme { get; init; } = AppTheme.System;
+
+    /// <summary>
+    /// Gets the display language; a change applies the next time the application starts.
+    /// </summary>
+    public AppLanguage Language { get; init; } = AppLanguage.System;
 
     /// <summary>
     /// Gets how often process data is sampled.
@@ -62,6 +93,7 @@ public sealed record AppSettings
     public AppSettings Sanitize() => this with
     {
         Theme = Enum.IsDefined(Theme) ? Theme : AppTheme.System,
+        Language = Enum.IsDefined(Language) ? Language : AppLanguage.System,
         RefreshInterval = TimeSpan.FromTicks(Math.Clamp(
             RefreshInterval.Ticks,
             ProcessMonitor.MinimumInterval.Ticks,
