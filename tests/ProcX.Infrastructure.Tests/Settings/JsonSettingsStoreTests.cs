@@ -34,6 +34,7 @@ public sealed class JsonSettingsStoreTests : IDisposable
         // Assert
         settings.Should().Be(new AppSettings());
         settings.RefreshInterval.Should().Be(ProcessMonitor.DefaultInterval);
+        settings.ShowDetails.Should().BeFalse();
     }
 
     [Fact]
@@ -96,7 +97,7 @@ public sealed class JsonSettingsStoreTests : IDisposable
         {
             Theme = AppTheme.Dark,
             RefreshInterval = TimeSpan.FromSeconds(5),
-            ShowDetails = false,
+            ShowDetails = true,
             TreeView = true,
         };
 

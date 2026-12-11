@@ -45,7 +45,7 @@ public class SettingsBinderTests
         {
             Theme = AppTheme.Light,
             RefreshInterval = TimeSpan.FromSeconds(5),
-            ShowDetails = false,
+            ShowDetails = true,
             TreeView = true,
         };
         _store.SaveCount = 0;
@@ -56,9 +56,42 @@ public class SettingsBinderTests
         // Assert
         _theme.Applied.Should().Equal(AppTheme.Light);
         _monitor.Interval.Should().Be(TimeSpan.FromSeconds(5));
-        main.IsDetailsVisible.Should().BeFalse();
+        main.IsDetailsVisible.Should().BeTrue();
         main.Processes.IsTreeView.Should().BeTrue();
         _store.SaveCount.Should().Be(0);
+    }
+
+    [Fact]
+    public void Constructor_DefaultSettings_DetailsPanelIsHiddenAndInactive()
+    {
+        // Arrange
+        var list = new ProcessListViewModel(new NullEnricher());
+        var details = new ProcessDetailsViewModel(new FakeDetailsProvider(), list);
+
+        // Act
+        var main = new MainWindowViewModel(
+            list,
+            new ProcessTerminator(new EmptySnapshots(), new NullController()),
+            _monitor,
+            new NullElevation(),
+            new NullShell(),
+            details,
+            new NullController());
+
+        // Assert
+        main.IsDetailsVisible.Should().BeFalse();
+        details.IsActive.Should().BeFalse();
+    }
+
+    [Fact]
+    public void Start_DefaultSettings_LeavesDetailsPanelHidden()
+    {
+        // Act
+        var (_, main) = Start(new AppSettings());
+
+        // Assert
+        main.IsDetailsVisible.Should().BeFalse();
+        main.Details.IsActive.Should().BeFalse();
     }
 
     [Fact]
@@ -95,11 +128,11 @@ public class SettingsBinderTests
         var (_, main) = Start(new AppSettings());
 
         // Act
-        main.IsDetailsVisible = false;
+        main.IsDetailsVisible = true;
         main.Processes.IsTreeView = true;
 
         // Assert
-        _store.Saved.ShowDetails.Should().BeFalse();
+        _store.Saved.ShowDetails.Should().BeTrue();
         _store.Saved.TreeView.Should().BeTrue();
     }
 

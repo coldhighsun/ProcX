@@ -43,6 +43,10 @@ public partial class MainWindow : FluentWindow
         ProcessGrid.ContextMenuOpening += OnGridContextMenuOpening;
         ProcessGrid.PreviewMouseRightButtonUp += OnGridPreviewMouseRightButtonUp;
         ApplyColumnVisibility(viewModel.Processes.HiddenColumns);
+        if (!viewModel.IsDetailsVisible)
+        {
+            DetailsRow.Height = new GridLength(0);
+        }
     }
 
     /// <summary>

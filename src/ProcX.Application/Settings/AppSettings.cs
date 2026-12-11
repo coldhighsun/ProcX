@@ -42,7 +42,7 @@ public sealed record AppSettings
     /// <summary>
     /// Gets whether the details panel is shown.
     /// </summary>
-    public bool ShowDetails { get; init; } = true;
+    public bool ShowDetails { get; init; }
 
     /// <summary>
     /// Gets whether processes are shown as a tree.

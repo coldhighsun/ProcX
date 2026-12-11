@@ -71,6 +71,7 @@ public sealed partial class MainWindowViewModel : ObservableObject
     {
         Processes = processes;
         Details = details;
+        Details.IsActive = IsDetailsVisible;
         _controller = controller;
         _terminator = terminator;
         _monitor = monitor;
@@ -94,7 +95,7 @@ public sealed partial class MainWindowViewModel : ObservableObject
     /// Gets or sets whether the details panel is shown.
     /// </summary>
     [ObservableProperty]
-    public partial bool IsDetailsVisible { get; set; } = true;
+    public partial bool IsDetailsVisible { get; set; }
 
     /// <summary>
     /// Gets whether ProcX runs elevated.
