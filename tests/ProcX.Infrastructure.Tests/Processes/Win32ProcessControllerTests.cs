@@ -102,7 +102,9 @@ public sealed class Win32ProcessControllerTests : IDisposable
         results.Should().OnlyContain(static r => r.IsGone);
         results.Select(static r => r.Key).Should().Contain(ping.Key).And.EndWith(shellKey);
         await WaitForExitAsync(shell);
-        _snapshots.Capture().Processes.Should().NotContain(p => p.Key == ping.Key);
+        // Process teardown is asynchronous, so the grandchild can briefly outlive the shell; poll instead of a single snapshot.
+        var pingGone = await WaitForAsync(() => _snapshots.Capture().Processes.All(p => p.Key != ping.Key));
+        pingGone.Should().BeTrue("the grandchild process should be gone once the tree is terminated");
     }
 
     [Theory]
@@ -231,6 +233,27 @@ public sealed class Win32ProcessControllerTests : IDisposable
 
             await Task.Delay(TimeSpan.FromMilliseconds(50), TestContext.Current.CancellationToken);
         }
+    }
+
+    /// <summary>
+    /// Polls <paramref name="condition"/> until it holds or <see cref="ExitTimeout"/> elapses.
+    /// </summary>
+    /// <param name="condition">The condition to wait for.</param>
+    /// <returns><see langword="true"/> if the condition held before the timeout; otherwise <see langword="false"/>.</returns>
+    private static async Task<bool> WaitForAsync(Func<bool> condition)
+    {
+        var deadline = DateTimeOffset.UtcNow + ExitTimeout;
+        while (!condition())
+        {
+            if (DateTimeOffset.UtcNow > deadline)
+            {
+                return false;
+            }
+
+            await Task.Delay(TimeSpan.FromMilliseconds(50), TestContext.Current.CancellationToken);
+        }
+
+        return true;
     }
 
     private static async Task WaitForExitAsync(Process process)
