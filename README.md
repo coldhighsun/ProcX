@@ -1,5 +1,9 @@
 # ProcX
 
+[![CI](https://github.com/coldhighsun/ProcX/actions/workflows/ci.yml/badge.svg)](https://github.com/coldhighsun/ProcX/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/github/license/coldhighsun/ProcX)](LICENSE) [![.NET 11](https://img.shields.io/badge/.NET-11-512BD4?logo=dotnet)](https://dotnet.microsoft.com/download/dotnet/11.0) ![Platform: Windows 10 | 11 (x64)](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011%20(x64)-0078D4?logo=windows)
+
+**English** | [简体中文](README.zh-Hans.md) | [繁體中文](README.zh-Hant.md)
+
 An open-source replacement for the Windows Task Manager, built with WPF and .NET 11.
 
 ## Features
@@ -12,6 +16,7 @@ An open-source replacement for the Windows Task Manager, built with WPF and .NET
 - Set **priority** and **CPU affinity**
 - Optional **replacement of the Windows Task Manager** (Ctrl+Shift+Esc opens ProcX)
 - Light, dark or system theme and a configurable update speed
+- English, Simplified Chinese and Traditional Chinese interface (follows the Windows display language by default)
 - Process identity is PID plus creation time, so a recycled PID is never mistaken for the original process
 
 ## Download
@@ -49,6 +54,8 @@ Remove-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Im
 
 Stored in `%LocalAppData%\ProcX\settings.json`. Delete the file to reset everything.
 
+The interface language (*Settings → Language*) is *System default*, English, 简体中文 or 繁體中文. A change applies after ProcX is restarted.
+
 ## Build
 
 Requires the .NET 11 SDK (see `global.json`).
@@ -84,7 +91,7 @@ The version comes from the latest git tag `v<major>.<minor>.<patch>` via [MinVer
 
 - CPU affinity is not supported on systems with more than 64 logical processors (several processor groups).
 - No application icon yet.
-- The user interface is English only.
+- Some values in the details panel (such as thread state, architecture and integrity level) and technical terms (PID, TID, CPU) are not translated.
 
 ## License
 
