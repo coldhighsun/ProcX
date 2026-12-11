@@ -1,0 +1,428 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="SearchPlaceholder" xml:space="preserve">
+    <value>Search by name, PID, user or path</value>
+  </data>
+  <data name="TreeView" xml:space="preserve">
+    <value>Tree view</value>
+  </data>
+  <data name="TreeViewTip" xml:space="preserve">
+    <value>Show processes as a parent/child tree. Sorting by a column returns to the flat list.</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="DetailsTip" xml:space="preserve">
+    <value>Show general information, threads, modules and handles of the selected process</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="EndTask" xml:space="preserve">
+    <value>End task</value>
+  </data>
+  <data name="EndTaskTip" xml:space="preserve">
+    <value>End the selected process (Del)</value>
+  </data>
+  <data name="RunAsAdmin" xml:space="preserve">
+    <value>Run as administrator</value>
+  </data>
+  <data name="RunAsAdminTip" xml:space="preserve">
+    <value>Restart ProcX with administrator rights to see and manage all processes</value>
+  </data>
+  <data name="EndProcessTree" xml:space="preserve">
+    <value>End process tree</value>
+  </data>
+  <data name="SetPriority" xml:space="preserve">
+    <value>Set priority</value>
+  </data>
+  <data name="ProcessPriority_Realtime" xml:space="preserve">
+    <value>Realtime</value>
+  </data>
+  <data name="ProcessPriority_High" xml:space="preserve">
+    <value>High</value>
+  </data>
+  <data name="ProcessPriority_AboveNormal" xml:space="preserve">
+    <value>Above normal</value>
+  </data>
+  <data name="ProcessPriority_Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="ProcessPriority_BelowNormal" xml:space="preserve">
+    <value>Below normal</value>
+  </data>
+  <data name="ProcessPriority_Idle" xml:space="preserve">
+    <value>Low</value>
+  </data>
+  <data name="SetAffinity" xml:space="preserve">
+    <value>Set affinity…</value>
+  </data>
+  <data name="OpenFileLocation" xml:space="preserve">
+    <value>Open file location</value>
+  </data>
+  <data name="CopyPid" xml:space="preserve">
+    <value>Copy PID</value>
+  </data>
+  <data name="CopyPath" xml:space="preserve">
+    <value>Copy path</value>
+  </data>
+  <data name="ExpandAll" xml:space="preserve">
+    <value>Expand all</value>
+  </data>
+  <data name="CollapseAll" xml:space="preserve">
+    <value>Collapse all</value>
+  </data>
+  <data name="ColName" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="ColPid" xml:space="preserve">
+    <value>PID</value>
+  </data>
+  <data name="ColDescription" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="ColCpuPercent" xml:space="preserve">
+    <value>CPU %</value>
+  </data>
+  <data name="ColMemory" xml:space="preserve">
+    <value>Memory</value>
+  </data>
+  <data name="ColCommit" xml:space="preserve">
+    <value>Commit</value>
+  </data>
+  <data name="ColThreads" xml:space="preserve">
+    <value>Threads</value>
+  </data>
+  <data name="ColHandles" xml:space="preserve">
+    <value>Handles</value>
+  </data>
+  <data name="ColPriority" xml:space="preserve">
+    <value>Priority</value>
+  </data>
+  <data name="ColUser" xml:space="preserve">
+    <value>User</value>
+  </data>
+  <data name="ColSession" xml:space="preserve">
+    <value>Session</value>
+  </data>
+  <data name="ColPath" xml:space="preserve">
+    <value>Path</value>
+  </data>
+  <data name="TabGeneral" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="TabModules" xml:space="preserve">
+    <value>Modules</value>
+  </data>
+  <data name="FieldProcess" xml:space="preserve">
+    <value>Process</value>
+  </data>
+  <data name="FieldParent" xml:space="preserve">
+    <value>Parent</value>
+  </data>
+  <data name="FieldCommandLine" xml:space="preserve">
+    <value>Command line</value>
+  </data>
+  <data name="FieldStarted" xml:space="preserve">
+    <value>Started</value>
+  </data>
+  <data name="FieldArchitecture" xml:space="preserve">
+    <value>Architecture</value>
+  </data>
+  <data name="FieldElevated" xml:space="preserve">
+    <value>Elevated</value>
+  </data>
+  <data name="FieldIntegrity" xml:space="preserve">
+    <value>Integrity</value>
+  </data>
+  <data name="FieldCompanyVersion" xml:space="preserve">
+    <value>Company / version</value>
+  </data>
+  <data name="ColTid" xml:space="preserve">
+    <value>TID</value>
+  </data>
+  <data name="ColStartAddress" xml:space="preserve">
+    <value>Start address</value>
+  </data>
+  <data name="ColState" xml:space="preserve">
+    <value>State</value>
+  </data>
+  <data name="ColWaitReason" xml:space="preserve">
+    <value>Wait reason</value>
+  </data>
+  <data name="ColBase" xml:space="preserve">
+    <value>Base</value>
+  </data>
+  <data name="ColCpuTime" xml:space="preserve">
+    <value>CPU time</value>
+  </data>
+  <data name="ColContextSwitches" xml:space="preserve">
+    <value>Context switches</value>
+  </data>
+  <data name="ColCreated" xml:space="preserve">
+    <value>Created</value>
+  </data>
+  <data name="ColBaseAddress" xml:space="preserve">
+    <value>Base address</value>
+  </data>
+  <data name="ColSize" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="ColCompany" xml:space="preserve">
+    <value>Company</value>
+  </data>
+  <data name="ColVersion" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="ColHandle" xml:space="preserve">
+    <value>Handle</value>
+  </data>
+  <data name="ColType" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="ColAccess" xml:space="preserve">
+    <value>Access</value>
+  </data>
+  <data name="HandleFilterPlaceholder" xml:space="preserve">
+    <value>Filter by type or name</value>
+  </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="AffinityPrompt" xml:space="preserve">
+    <value>Allow this process to run on:</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="None" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Appearance" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="UpdateSpeed" xml:space="preserve">
+    <value>Update speed</value>
+  </data>
+  <data name="TaskManager" xml:space="preserve">
+    <value>Task Manager</value>
+  </data>
+  <data name="ReplaceTaskManager" xml:space="preserve">
+    <value>Replace the Windows Task Manager (Ctrl+Shift+Esc)</value>
+  </data>
+  <data name="UseThisProcX" xml:space="preserve">
+    <value>Use this ProcX</value>
+  </data>
+  <data name="ReplaceNeedsAdmin" xml:space="preserve">
+    <value>Changing this needs administrator rights and shows a Windows permission prompt.</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="LanguageRestartHint" xml:space="preserve">
+    <value>Restart ProcX to apply a language change.</value>
+  </data>
+  <data name="StatusProcesses" xml:space="preserve">
+    <value>Processes: {0}</value>
+  </data>
+  <data name="StatusCpu" xml:space="preserve">
+    <value>CPU: {0:0}%</value>
+  </data>
+  <data name="ShowAllColumns" xml:space="preserve">
+    <value>Show all columns</value>
+  </data>
+  <data name="TitleAdministrator" xml:space="preserve">
+    <value>ProcX (Administrator)</value>
+  </data>
+  <data name="CriticalEndTitle" xml:space="preserve">
+    <value>End critical process?</value>
+  </data>
+  <data name="CriticalEndBody" xml:space="preserve">
+    <value>{0} (PID {1}) is a critical system process. Ending it will make Windows unusable or shut it down.
+
+End it anyway?</value>
+  </data>
+  <data name="EndProcess" xml:space="preserve">
+    <value>End process</value>
+  </data>
+  <data name="EndTreeTitle" xml:space="preserve">
+    <value>End process tree?</value>
+  </data>
+  <data name="EndTreeBody" xml:space="preserve">
+    <value>End {0} (PID {1}) and its descendants? {2} process(es) will be ended. Unsaved data will be lost.</value>
+  </data>
+  <data name="EndTreeCritical" xml:space="preserve">
+    <value>The tree contains critical system processes ({0}). Ending them will make Windows unusable or shut it down.</value>
+  </data>
+  <data name="RealtimeTitle" xml:space="preserve">
+    <value>Set {0} to Realtime?</value>
+  </data>
+  <data name="RealtimeBodyElevated" xml:space="preserve">
+    <value>Realtime priority can starve the mouse, keyboard and disk drivers and freeze Windows.
+
+Continue?</value>
+  </data>
+  <data name="RealtimeBodyNotElevated" xml:space="preserve">
+    <value>Realtime priority needs administrator rights. Without them Windows applies High priority instead.
+
+Continue?</value>
+  </data>
+  <data name="SetRealtime" xml:space="preserve">
+    <value>Set Realtime</value>
+  </data>
+  <data name="ActionSetPriority" xml:space="preserve">
+    <value>set the priority of {0}</value>
+  </data>
+  <data name="ActionReadAffinity" xml:space="preserve">
+    <value>read the affinity of {0}</value>
+  </data>
+  <data name="ActionSetAffinity" xml:space="preserve">
+    <value>set the affinity of {0}</value>
+  </data>
+  <data name="AccessDeniedTitle" xml:space="preserve">
+    <value>Access denied</value>
+  </data>
+  <data name="AccessDeniedRestartBody" xml:space="preserve">
+    <value>Cannot {0}: access denied.
+
+Restart ProcX as administrator and try again?</value>
+  </data>
+  <data name="RestartAsAdmin" xml:space="preserve">
+    <value>Restart as administrator</value>
+  </data>
+  <data name="AccessDeniedProtectedBody" xml:space="preserve">
+    <value>Cannot {0}: access denied, even with administrator rights. The process is protected.</value>
+  </data>
+  <data name="ProcessNotFoundTitle" xml:space="preserve">
+    <value>Process not found</value>
+  </data>
+  <data name="ProcessExitedBody" xml:space="preserve">
+    <value>{0} has already exited.</value>
+  </data>
+  <data name="NotSupportedTitle" xml:space="preserve">
+    <value>Not supported</value>
+  </data>
+  <data name="AffinityUnsupportedBody" xml:space="preserve">
+    <value>Processor affinity is not supported on systems with more than one processor group (more than 64 logical processors).</value>
+  </data>
+  <data name="OperationFailedTitle" xml:space="preserve">
+    <value>Operation failed</value>
+  </data>
+  <data name="OperationFailedBody" xml:space="preserve">
+    <value>Cannot {0}: {1}</value>
+  </data>
+  <data name="FailureLine" xml:space="preserve">
+    <value>• {0} (PID {1}): {2}</value>
+  </data>
+  <data name="FailureMore" xml:space="preserve">
+    <value>… and {0} more.</value>
+  </data>
+  <data name="FailureAccessDenied" xml:space="preserve">
+    <value>access denied</value>
+  </data>
+  <data name="FailureRestartBody" xml:space="preserve">
+    <value>{0}
+
+Restart ProcX as administrator and try again?</value>
+  </data>
+  <data name="CouldNotEndTitle" xml:space="preserve">
+    <value>Could not end process</value>
+  </data>
+  <data name="ParentNonExistent" xml:space="preserve">
+    <value>Non-existent process ({0})</value>
+  </data>
+  <data name="DetailsAccessDenied" xml:space="preserve">
+    <value>Access denied. Run ProcX as administrator to see this information.</value>
+  </data>
+  <data name="DetailsProcessExited" xml:space="preserve">
+    <value>The process has exited.</value>
+  </data>
+  <data name="AffinityTitle" xml:space="preserve">
+    <value>Processor affinity: {0}</value>
+  </data>
+  <data name="IntervalSeconds" xml:space="preserve">
+    <value>{0} seconds</value>
+  </data>
+  <data name="ReplacementDisabled" xml:space="preserve">
+    <value>Windows opens its own Task Manager.</value>
+  </data>
+  <data name="ReplacementEnabled" xml:space="preserve">
+    <value>Ctrl+Shift+Esc and taskmgr.exe open ProcX.</value>
+  </data>
+  <data name="ReplacementOther" xml:space="preserve">
+    <value>Task Manager is replaced by another program: {0}</value>
+  </data>
+  <data name="ReplacementBroken" xml:space="preserve">
+    <value>Task Manager is replaced by a file that no longer exists ({0}), so it cannot start at all. Choose "Use this ProcX" or turn the option off.</value>
+  </data>
+  <data name="ReplacementBrokenTitle" xml:space="preserve">
+    <value>Task Manager replacement is broken</value>
+  </data>
+  <data name="ReplacementBrokenBody" xml:space="preserve">
+    <value>Windows is set to open {0} instead of Task Manager, but that file no longer exists. Ctrl+Shift+Esc therefore does nothing.
+
+Point it at this copy of ProcX?</value>
+  </data>
+  <data name="Repair" xml:space="preserve">
+    <value>Repair</value>
+  </data>
+  <data name="ReplacementChangeFailedTitle" xml:space="preserve">
+    <value>Could not change Task Manager replacement</value>
+  </data>
+  <data name="ReplacementNeedsAdminBody" xml:space="preserve">
+    <value>Administrator rights are required to change this setting.</value>
+  </data>
+  <data name="ReplacementNoEffectBody" xml:space="preserve">
+    <value>The change did not take effect. Windows may have blocked writing the registry.</value>
+  </data>
+  <data name="ReplacementConfirmTitle" xml:space="preserve">
+    <value>Replace Windows Task Manager?</value>
+  </data>
+  <data name="ReplacementConfirmBody" xml:space="preserve">
+    <value>Ctrl+Shift+Esc, the taskbar menu and taskmgr.exe will open ProcX instead of the Windows Task Manager, which cannot be started while this is on.
+
+This needs administrator rights. If you move or delete ProcX, Task Manager stops opening until you turn this off or repair it (ProcX offers to at startup).</value>
+  </data>
+  <data name="Replace" xml:space="preserve">
+    <value>Replace</value>
+  </data>
+  <data name="AppTheme_System" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="AppTheme_Light" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="AppTheme_Dark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="AppLanguage_System" xml:space="preserve">
+    <value>System default</value>
+  </data>
+  <data name="AppLanguage_English" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="AppLanguage_SimplifiedChinese" xml:space="preserve">
+    <value>简体中文</value>
+  </data>
+  <data name="AppLanguage_TraditionalChinese" xml:space="preserve">
+    <value>繁體中文</value>
+  </data>
+</root>

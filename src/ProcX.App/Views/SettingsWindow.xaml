@@ -4,11 +4,14 @@
                  xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
                  xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
                  xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+                 xmlns:loc="clr-namespace:ProcX.App.Localization"
                  xmlns:vm="clr-namespace:ProcX.App.ViewModels"
                  mc:Ignorable="d"
                  d:DataContext="{d:DesignInstance Type=vm:SettingsViewModel}"
-                 Title="Settings"
+                 Title="{loc:Loc Settings}"
                  Width="560"
+                 MinWidth="560"
+                 MaxWidth="560"
                  SizeToContent="Height"
                  ResizeMode="NoResize"
                  ExtendsContentIntoTitleBar="True"
@@ -16,23 +19,45 @@
                  WindowStartupLocation="CenterOwner"
                  ShowInTaskbar="False">
     <StackPanel Margin="24,0,24,24">
-        <ui:TitleBar Title="Settings" ShowMaximize="False" ShowMinimize="False" />
+        <ui:TitleBar Title="{loc:Loc Settings}" ShowMaximize="False" ShowMinimize="False" />
 
-        <TextBlock Margin="0,12,0,4" FontWeight="SemiBold" Text="Appearance" />
+        <TextBlock Margin="0,12,0,4" FontWeight="SemiBold" Text="{loc:Loc Appearance}" />
         <ComboBox Width="220"
                   HorizontalAlignment="Left"
                   ItemsSource="{Binding Themes}"
-                  SelectedItem="{Binding Theme}" />
+                  SelectedItem="{Binding Theme}">
+            <ComboBox.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding Converter={StaticResource EnumName}}" />
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
 
-        <TextBlock Margin="0,20,0,4" FontWeight="SemiBold" Text="Update speed" />
+        <TextBlock Margin="0,20,0,4" FontWeight="SemiBold" Text="{loc:Loc Language}" />
+        <ComboBox Width="220"
+                  HorizontalAlignment="Left"
+                  ItemsSource="{Binding Languages}"
+                  SelectedItem="{Binding Language}">
+            <ComboBox.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding Converter={StaticResource EnumName}}" />
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
+        <TextBlock Margin="0,6,0,0"
+                   TextWrapping="Wrap"
+                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                   Text="{loc:Loc LanguageRestartHint}" />
+
+        <TextBlock Margin="0,20,0,4" FontWeight="SemiBold" Text="{loc:Loc UpdateSpeed}" />
         <ComboBox Width="220"
                   HorizontalAlignment="Left"
                   ItemsSource="{Binding Intervals}"
                   DisplayMemberPath="Label"
                   SelectedItem="{Binding SelectedInterval}" />
 
-        <TextBlock Margin="0,20,0,4" FontWeight="SemiBold" Text="Task Manager" />
-        <ui:ToggleSwitch Content="Replace the Windows Task Manager (Ctrl+Shift+Esc)"
+        <TextBlock Margin="0,20,0,4" FontWeight="SemiBold" Text="{loc:Loc TaskManager}" />
+        <ui:ToggleSwitch Content="{loc:Loc ReplaceTaskManager}"
                          IsChecked="{Binding ReplaceTaskManager}"
                          IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBool}}" />
         <TextBlock Margin="0,6,0,0"
@@ -40,12 +65,12 @@
                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                    Text="{Binding ReplacementText}" />
         <ui:Button Margin="0,10,0,0"
-                   Content="Use this ProcX"
+                   Content="{loc:Loc UseThisProcX}"
                    Command="{Binding UseThisInstallCommand}"
                    Visibility="{Binding CanUseThisInstall, Converter={StaticResource BoolToVisibility}}" />
         <TextBlock Margin="0,10,0,0"
                    TextWrapping="Wrap"
                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                   Text="Changing this needs administrator rights and shows a Windows permission prompt." />
+                   Text="{loc:Loc ReplaceNeedsAdmin}" />
     </StackPanel>
 </ui:FluentWindow>

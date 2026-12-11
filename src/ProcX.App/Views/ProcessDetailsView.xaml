@@ -4,6 +4,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:loc="clr-namespace:ProcX.App.Localization"
              xmlns:conv="clr-namespace:ProcX.App.Converters"
              xmlns:vm="clr-namespace:ProcX.App.ViewModels"
              mc:Ignorable="d"
@@ -94,7 +95,7 @@
     <Grid>
         <TabControl SelectedIndex="{Binding SelectedTabIndex}">
             <!-- General -->
-            <TabItem Header="General">
+            <TabItem Header="{loc:Loc TabGeneral}">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="12,8">
                     <Grid>
                         <Grid.ColumnDefinitions>
@@ -115,7 +116,7 @@
                             <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
 
-                        <TextBlock Grid.Row="0" Style="{StaticResource FieldLabel}" Text="Process" />
+                        <TextBlock Grid.Row="0" Style="{StaticResource FieldLabel}" Text="{loc:Loc FieldProcess}" />
                         <TextBox Grid.Row="0" Grid.Column="1" Style="{StaticResource FieldValue}">
                             <TextBox.Text>
                                 <MultiBinding StringFormat="{}{0} (PID {1})" Mode="OneWay">
@@ -125,34 +126,34 @@
                             </TextBox.Text>
                         </TextBox>
 
-                        <TextBlock Grid.Row="1" Style="{StaticResource FieldLabel}" Text="Parent" />
+                        <TextBlock Grid.Row="1" Style="{StaticResource FieldLabel}" Text="{loc:Loc FieldParent}" />
                         <TextBox Grid.Row="1" Grid.Column="1" Style="{StaticResource FieldValue}" Text="{Binding Parent, Mode=OneWay}" />
 
-                        <TextBlock Grid.Row="2" Style="{StaticResource FieldLabel}" Text="Path" />
+                        <TextBlock Grid.Row="2" Style="{StaticResource FieldLabel}" Text="{loc:Loc ColPath}" />
                         <TextBox Grid.Row="2" Grid.Column="1" Style="{StaticResource FieldValue}" Text="{Binding Process.ImagePath, Mode=OneWay}" />
 
-                        <TextBlock Grid.Row="3" Style="{StaticResource FieldLabel}" Text="Command line" />
+                        <TextBlock Grid.Row="3" Style="{StaticResource FieldLabel}" Text="{loc:Loc FieldCommandLine}" />
                         <TextBox Grid.Row="3" Grid.Column="1" Style="{StaticResource FieldValue}" Text="{Binding General.CommandLine, Mode=OneWay}" />
 
-                        <TextBlock Grid.Row="4" Style="{StaticResource FieldLabel}" Text="User" />
+                        <TextBlock Grid.Row="4" Style="{StaticResource FieldLabel}" Text="{loc:Loc ColUser}" />
                         <TextBox Grid.Row="4" Grid.Column="1" Style="{StaticResource FieldValue}" Text="{Binding Process.UserName, Mode=OneWay}" />
 
-                        <TextBlock Grid.Row="5" Style="{StaticResource FieldLabel}" Text="Started" />
+                        <TextBlock Grid.Row="5" Style="{StaticResource FieldLabel}" Text="{loc:Loc FieldStarted}" />
                         <TextBox Grid.Row="5" Grid.Column="1" Style="{StaticResource FieldValue}" Text="{Binding Process.StartTime, Mode=OneWay, StringFormat=G}" />
 
-                        <TextBlock Grid.Row="6" Style="{StaticResource FieldLabel}" Text="Architecture" />
+                        <TextBlock Grid.Row="6" Style="{StaticResource FieldLabel}" Text="{loc:Loc FieldArchitecture}" />
                         <TextBox Grid.Row="6" Grid.Column="1" Style="{StaticResource FieldValue}" Text="{Binding General.Architecture, Mode=OneWay}" />
 
-                        <TextBlock Grid.Row="7" Style="{StaticResource FieldLabel}" Text="Elevated" />
+                        <TextBlock Grid.Row="7" Style="{StaticResource FieldLabel}" Text="{loc:Loc FieldElevated}" />
                         <TextBox Grid.Row="7" Grid.Column="1" Style="{StaticResource FieldValue}" Text="{Binding General.IsElevated, Mode=OneWay}" />
 
-                        <TextBlock Grid.Row="8" Style="{StaticResource FieldLabel}" Text="Integrity" />
+                        <TextBlock Grid.Row="8" Style="{StaticResource FieldLabel}" Text="{loc:Loc FieldIntegrity}" />
                         <TextBox Grid.Row="8" Grid.Column="1" Style="{StaticResource FieldValue}" Text="{Binding General.IntegrityLevel, Mode=OneWay}" />
 
-                        <TextBlock Grid.Row="9" Style="{StaticResource FieldLabel}" Text="Description" />
+                        <TextBlock Grid.Row="9" Style="{StaticResource FieldLabel}" Text="{loc:Loc ColDescription}" />
                         <TextBox Grid.Row="9" Grid.Column="1" Style="{StaticResource FieldValue}" Text="{Binding Process.Description, Mode=OneWay}" />
 
-                        <TextBlock Grid.Row="10" Style="{StaticResource FieldLabel}" Text="Company / version" />
+                        <TextBlock Grid.Row="10" Style="{StaticResource FieldLabel}" Text="{loc:Loc FieldCompanyVersion}" />
                         <TextBox Grid.Row="10" Grid.Column="1" Style="{StaticResource FieldValue}">
                             <TextBox.Text>
                                 <MultiBinding StringFormat="{}{0}  {1}" Mode="OneWay">
@@ -166,54 +167,54 @@
             </TabItem>
 
             <!-- Threads -->
-            <TabItem Header="Threads">
+            <TabItem Header="{loc:Loc ColThreads}">
                 <DataGrid Style="{StaticResource DetailsGrid}" ItemsSource="{Binding Threads}">
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="TID" Width="80" Binding="{Binding ThreadId}" ElementStyle="{StaticResource RightAligned}" />
-                        <DataGridTextColumn Header="Start address" Width="280" Binding="{Binding StartSymbol}" SortMemberPath="StartAddress" />
-                        <DataGridTextColumn Header="State" Width="100" Binding="{Binding State}" />
-                        <DataGridTextColumn Header="Wait reason" Width="130" Binding="{Binding WaitReason}" />
-                        <DataGridTextColumn Header="Priority" Width="80" Binding="{Binding Priority}" ElementStyle="{StaticResource RightAligned}" />
-                        <DataGridTextColumn Header="Base" Width="70" Binding="{Binding BasePriority}" ElementStyle="{StaticResource RightAligned}" />
-                        <DataGridTextColumn Header="CPU time" Width="110" Binding="{Binding TotalCpuTime, StringFormat={}{0:hh\\:mm\\:ss\\.fff}}" ElementStyle="{StaticResource RightAligned}" />
-                        <DataGridTextColumn Header="Context switches" Width="140" Binding="{Binding ContextSwitches, StringFormat=N0}" ElementStyle="{StaticResource RightAligned}" />
-                        <DataGridTextColumn Header="Created" Width="*" Binding="{Binding CreateTime, StringFormat=G}" />
+                        <DataGridTextColumn Header="{loc:Loc ColTid}" Width="80" Binding="{Binding ThreadId}" ElementStyle="{StaticResource RightAligned}" />
+                        <DataGridTextColumn Header="{loc:Loc ColStartAddress}" Width="280" Binding="{Binding StartSymbol}" SortMemberPath="StartAddress" />
+                        <DataGridTextColumn Header="{loc:Loc ColState}" Width="100" Binding="{Binding State}" />
+                        <DataGridTextColumn Header="{loc:Loc ColWaitReason}" Width="130" Binding="{Binding WaitReason}" />
+                        <DataGridTextColumn Header="{loc:Loc ColPriority}" Width="80" Binding="{Binding Priority}" ElementStyle="{StaticResource RightAligned}" />
+                        <DataGridTextColumn Header="{loc:Loc ColBase}" Width="70" Binding="{Binding BasePriority}" ElementStyle="{StaticResource RightAligned}" />
+                        <DataGridTextColumn Header="{loc:Loc ColCpuTime}" Width="110" Binding="{Binding TotalCpuTime, StringFormat={}{0:hh\\:mm\\:ss\\.fff}}" ElementStyle="{StaticResource RightAligned}" />
+                        <DataGridTextColumn Header="{loc:Loc ColContextSwitches}" Width="140" Binding="{Binding ContextSwitches, StringFormat=N0}" ElementStyle="{StaticResource RightAligned}" />
+                        <DataGridTextColumn Header="{loc:Loc ColCreated}" Width="*" Binding="{Binding CreateTime, StringFormat=G}" />
                     </DataGrid.Columns>
                 </DataGrid>
             </TabItem>
 
             <!-- Modules -->
-            <TabItem Header="Modules">
+            <TabItem Header="{loc:Loc TabModules}">
                 <DataGrid Style="{StaticResource DetailsGrid}" ItemsSource="{Binding Modules}">
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="Name" Width="180" Binding="{Binding Name}" />
-                        <DataGridTextColumn Header="Base address" Width="160" Binding="{Binding BaseAddress, Converter={StaticResource Hex}, ConverterParameter=12}" SortMemberPath="BaseAddress" />
-                        <DataGridTextColumn Header="Size" Width="90" Binding="{Binding Size, Converter={StaticResource ByteSize}}" SortMemberPath="Size" ElementStyle="{StaticResource RightAligned}" />
-                        <DataGridTextColumn Header="Description" Width="220" Binding="{Binding Description}" />
-                        <DataGridTextColumn Header="Company" Width="160" Binding="{Binding CompanyName}" />
-                        <DataGridTextColumn Header="Version" Width="130" Binding="{Binding FileVersion}" />
-                        <DataGridTextColumn Header="Path" Width="*" MinWidth="200" Binding="{Binding Path}" />
+                        <DataGridTextColumn Header="{loc:Loc ColName}" Width="180" Binding="{Binding Name}" />
+                        <DataGridTextColumn Header="{loc:Loc ColBaseAddress}" Width="160" Binding="{Binding BaseAddress, Converter={StaticResource Hex}, ConverterParameter=12}" SortMemberPath="BaseAddress" />
+                        <DataGridTextColumn Header="{loc:Loc ColSize}" Width="90" Binding="{Binding Size, Converter={StaticResource ByteSize}}" SortMemberPath="Size" ElementStyle="{StaticResource RightAligned}" />
+                        <DataGridTextColumn Header="{loc:Loc ColDescription}" Width="220" Binding="{Binding Description}" />
+                        <DataGridTextColumn Header="{loc:Loc ColCompany}" Width="160" Binding="{Binding CompanyName}" />
+                        <DataGridTextColumn Header="{loc:Loc ColVersion}" Width="130" Binding="{Binding FileVersion}" />
+                        <DataGridTextColumn Header="{loc:Loc ColPath}" Width="*" MinWidth="200" Binding="{Binding Path}" />
                     </DataGrid.Columns>
                 </DataGrid>
             </TabItem>
 
             <!-- Handles -->
-            <TabItem Header="Handles">
+            <TabItem Header="{loc:Loc ColHandles}">
                 <DockPanel>
                     <ui:TextBox DockPanel.Dock="Top"
                                 Margin="0,6,0,6"
                                 Width="300"
                                 HorizontalAlignment="Left"
-                                PlaceholderText="Filter by type or name"
+                                PlaceholderText="{loc:Loc HandleFilterPlaceholder}"
                                 ClearButtonEnabled="True"
                                 Icon="{ui:SymbolIcon Filter24}"
                                 Text="{Binding HandleFilter, UpdateSourceTrigger=PropertyChanged, Delay=150}" />
                     <DataGrid Style="{StaticResource DetailsGrid}" ItemsSource="{Binding HandlesView}">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="Handle" Width="100" Binding="{Binding Handle, Converter={StaticResource Hex}}" SortMemberPath="Handle" />
-                            <DataGridTextColumn Header="Type" Width="160" Binding="{Binding TypeName}" />
-                            <DataGridTextColumn Header="Access" Width="110" Binding="{Binding GrantedAccess, Converter={StaticResource Hex}, ConverterParameter=8}" SortMemberPath="GrantedAccess" />
-                            <DataGridTextColumn Header="Name" Width="*" Binding="{Binding Name}" />
+                            <DataGridTextColumn Header="{loc:Loc ColHandle}" Width="100" Binding="{Binding Handle, Converter={StaticResource Hex}}" SortMemberPath="Handle" />
+                            <DataGridTextColumn Header="{loc:Loc ColType}" Width="160" Binding="{Binding TypeName}" />
+                            <DataGridTextColumn Header="{loc:Loc ColAccess}" Width="110" Binding="{Binding GrantedAccess, Converter={StaticResource Hex}, ConverterParameter=8}" SortMemberPath="GrantedAccess" />
+                            <DataGridTextColumn Header="{loc:Loc ColName}" Width="*" Binding="{Binding Name}" />
                         </DataGrid.Columns>
                     </DataGrid>
                 </DockPanel>
@@ -226,7 +227,7 @@
                              Visibility="{Binding IsLoading, Converter={StaticResource BoolToVisibility}}" />
             <ui:Button Appearance="Transparent"
                        Icon="{ui:SymbolIcon ArrowClockwise24}"
-                       ToolTip="Refresh"
+                       ToolTip="{loc:Loc Refresh}"
                        Command="{Binding RefreshCommand}" />
         </StackPanel>
 

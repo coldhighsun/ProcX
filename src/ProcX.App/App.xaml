@@ -12,6 +12,8 @@
             </ResourceDictionary.MergedDictionaries>
             <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
             <conv:InverseBooleanConverter x:Key="InverseBool" />
+            <conv:EnumNameConverter x:Key="EnumName" />
+            <conv:LocFormatConverter x:Key="LocFormat" />
         </ResourceDictionary>
     </Application.Resources>
 </Application>

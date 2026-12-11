@@ -1,3 +1,5 @@
+using System.Windows;
+using System.Windows.Shell;
 using ProcX.App.ViewModels;
 using Wpf.Ui.Controls;
 
@@ -18,5 +20,19 @@ public partial class SettingsWindow : FluentWindow
 
         DataContext = viewModel;
         InitializeComponent();
+        Loaded += OnLoaded;
+    }
+
+    /// <summary>
+    /// Removes the invisible resize border of the custom title bar, so the window cannot be resized by dragging its edges.
+    /// </summary>
+    /// <param name="sender">The window.</param>
+    /// <param name="e">The event arguments.</param>
+    private void OnLoaded(object sender, RoutedEventArgs e)
+    {
+        if (WindowChrome.GetWindowChrome(this) is { } chrome)
+        {
+            chrome.ResizeBorderThickness = new Thickness(0);
+        }
     }
 }

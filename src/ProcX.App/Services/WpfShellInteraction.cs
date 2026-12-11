@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Windows;
 using Microsoft.Extensions.DependencyInjection;
+using ProcX.App.Localization;
 using ProcX.App.ViewModels;
 using ProcX.App.Views;
 using ProcX.Domain.Processes;
@@ -34,7 +35,7 @@ public sealed class WpfShellInteraction(IServiceProvider services) : IShellInter
             Title = title,
             Content = message,
             PrimaryButtonText = confirmText,
-            CloseButtonText = "Cancel",
+            CloseButtonText = Loc.Get("Cancel"),
         };
 
         return await dialog.ShowDialogAsync() == MessageBoxResult.Primary;
@@ -48,7 +49,7 @@ public sealed class WpfShellInteraction(IServiceProvider services) : IShellInter
             Owner = System.Windows.Application.Current.MainWindow,
             Title = title,
             Content = message,
-            CloseButtonText = "OK",
+            CloseButtonText = Loc.Get("OK"),
         };
 
         await dialog.ShowDialogAsync();

@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Windows.Data;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using ProcX.App.Localization;
 using ProcX.Application.Details;
 
 namespace ProcX.App.ViewModels;
@@ -160,7 +161,7 @@ public sealed partial class ProcessDetailsViewModel : ObservableObject, IDisposa
         // A process with that PID created after the child is a recycled PID, not the real parent.
         var parent = rows.FirstOrDefault(r => r.Pid == parentPid && r.Key.CreateTime <= row.Key.CreateTime);
         return parent is null
-            ? string.Create(CultureInfo.CurrentCulture, $"Non-existent process ({parentPid})")
+            ? Loc.Format("ParentNonExistent", parentPid)
             : string.Create(CultureInfo.CurrentCulture, $"{parent.Name} ({parentPid})");
     }
 
@@ -205,8 +206,8 @@ public sealed partial class ProcessDetailsViewModel : ObservableObject, IDisposa
             ApplyTab(tab, data);
             Message = status switch
             {
-                DetailsStatus.AccessDenied => "Access denied. Run ProcX as administrator to see this information.",
-                DetailsStatus.NotFound => "The process has exited.",
+                DetailsStatus.AccessDenied => Loc.Get("DetailsAccessDenied"),
+                DetailsStatus.NotFound => Loc.Get("DetailsProcessExited"),
                 _ => null,
             };
         }
