@@ -87,7 +87,7 @@
             <ui:TextBox DockPanel.Dock="Left"
                         Width="320"
                         PlaceholderText="Search by name, PID, user or path"
-                        Text="{Binding Processes.SearchText, UpdateSourceTrigger=PropertyChanged, Delay=150}"
+                        Text="{Binding Processes.SearchText, UpdateSourceTrigger=PropertyChanged, Delay=300}"
                         ClearButtonEnabled="True"
                         Icon="{ui:SymbolIcon Search24}" />
 
