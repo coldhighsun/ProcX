@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using ProcX.App.Localization;
 using ProcX.Domain.Processes;
 
 namespace ProcX.App.ViewModels;
@@ -51,7 +52,7 @@ public sealed partial class AffinityDialogViewModel : ObservableObject
     /// <param name="available">The processors available on the system.</param>
     public AffinityDialogViewModel(string processName, AffinityMask current, AffinityMask available)
     {
-        Title = $"Processor affinity: {processName}";
+        Title = Loc.Format("AffinityTitle", processName);
         Processors = new ObservableCollection<ProcessorItemViewModel>(
             available.GetProcessors().Select(index => new ProcessorItemViewModel(index, current.Contains(index))));
 

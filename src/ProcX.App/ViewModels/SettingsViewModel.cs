@@ -1,6 +1,7 @@
 using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using ProcX.App.Localization;
 using ProcX.App.Services;
 using ProcX.App.Startup;
 using ProcX.Application.Replacement;
@@ -18,7 +19,7 @@ public sealed record IntervalOption(TimeSpan Value)
     /// <summary>
     /// Gets the label, e.g. <c>2 seconds</c>.
     /// </summary>
-    public string Label => string.Create(CultureInfo.CurrentCulture, $"{Value.TotalSeconds:0.#} seconds");
+    public string Label => Loc.Format("IntervalSeconds", Value.TotalSeconds.ToString("0.#", CultureInfo.CurrentCulture));
 }
 
 /// <summary>
@@ -83,6 +84,7 @@ public sealed partial class SettingsViewModel : ObservableObject
 
         Intervals = [.. IntervalValues.Select(static v => new IntervalOption(v))];
         Theme = settings.Current.Theme;
+        Language = settings.Current.Language;
         SelectedInterval = Nearest(settings.Current.RefreshInterval);
         RefreshReplacement();
     }
@@ -103,10 +105,22 @@ public sealed partial class SettingsViewModel : ObservableObject
     public IReadOnlyList<AppTheme> Themes { get; } = [AppTheme.System, AppTheme.Light, AppTheme.Dark];
 
     /// <summary>
+    /// Gets the display languages offered.
+    /// </summary>
+    public IReadOnlyList<AppLanguage> Languages { get; } =
+        [AppLanguage.System, AppLanguage.English, AppLanguage.SimplifiedChinese, AppLanguage.TraditionalChinese];
+
+    /// <summary>
     /// Gets or sets the color theme.
     /// </summary>
     [ObservableProperty]
     public partial AppTheme Theme { get; set; }
+
+    /// <summary>
+    /// Gets or sets the display language; it applies the next time ProcX starts.
+    /// </summary>
+    [ObservableProperty]
+    public partial AppLanguage Language { get; set; }
 
     /// <summary>
     /// Gets or sets the refresh interval.
@@ -138,10 +152,10 @@ public sealed partial class SettingsViewModel : ObservableObject
     /// </summary>
     public string ReplacementText => ReplacementStatus.State switch
     {
-        ReplacementState.Disabled => "Windows opens its own Task Manager.",
-        ReplacementState.Enabled => "Ctrl+Shift+Esc and taskmgr.exe open ProcX.",
-        ReplacementState.EnabledForOther => $"Task Manager is replaced by another program: {ReplacementStatus.TargetPath}",
-        ReplacementState.Broken => $"Task Manager is replaced by a file that no longer exists ({ReplacementStatus.TargetPath}), so it cannot start at all. Choose \"Use this ProcX\" or turn the option off.",
+        ReplacementState.Disabled => Loc.Get("ReplacementDisabled"),
+        ReplacementState.Enabled => Loc.Get("ReplacementEnabled"),
+        ReplacementState.EnabledForOther => Loc.Format("ReplacementOther", ReplacementStatus.TargetPath),
+        ReplacementState.Broken => Loc.Format("ReplacementBroken", ReplacementStatus.TargetPath),
         _ => string.Empty,
     };
 
@@ -164,9 +178,9 @@ public sealed partial class SettingsViewModel : ObservableObject
         }
 
         if (await _shell.ConfirmAsync(
-            "Task Manager replacement is broken",
-            $"Windows is set to open {ReplacementStatus.TargetPath} instead of Task Manager, but that file no longer exists. Ctrl+Shift+Esc therefore does nothing.\n\nPoint it at this copy of ProcX?",
-            "Repair").ConfigureAwait(true))
+            Loc.Get("ReplacementBrokenTitle"),
+            Loc.Format("ReplacementBrokenBody", ReplacementStatus.TargetPath),
+            Loc.Get("Repair")).ConfigureAwait(true))
         {
             await ApplyReplacementAsync(enable: true).ConfigureAwait(true);
         }
@@ -184,6 +198,12 @@ public sealed partial class SettingsViewModel : ObservableObject
     /// </summary>
     /// <param name="value">The theme.</param>
     partial void OnThemeChanged(AppTheme value) => _settings.Update(s => s with { Theme = value });
+
+    /// <summary>
+    /// Saves the display language.
+    /// </summary>
+    /// <param name="value">The language.</param>
+    partial void OnLanguageChanged(AppLanguage value) => _settings.Update(s => s with { Language = value });
 
     /// <summary>
     /// Saves the refresh interval.
@@ -233,10 +253,8 @@ public sealed partial class SettingsViewModel : ObservableObject
             if (!succeeded && outcome != ChangeOutcome.Declined)
             {
                 await _shell.ShowMessageAsync(
-                    "Could not change Task Manager replacement",
-                    outcome == ChangeOutcome.AccessDenied
-                        ? "Administrator rights are required to change this setting."
-                        : "The change did not take effect. Windows may have blocked writing the registry.").ConfigureAwait(true);
+                    Loc.Get("ReplacementChangeFailedTitle"),
+                    Loc.Get(outcome == ChangeOutcome.AccessDenied ? "ReplacementNeedsAdminBody" : "ReplacementNoEffectBody")).ConfigureAwait(true);
             }
         }
         finally
@@ -250,10 +268,9 @@ public sealed partial class SettingsViewModel : ObservableObject
     /// </summary>
     /// <returns><see langword="true"/> if the user confirmed.</returns>
     private Task<bool> ConfirmEnableAsync() => _shell.ConfirmAsync(
-        "Replace Windows Task Manager?",
-        "Ctrl+Shift+Esc, the taskbar menu and taskmgr.exe will open ProcX instead of the Windows Task Manager, which cannot be started while this is on.\n\n" +
-        "This needs administrator rights. If you move or delete ProcX, Task Manager stops opening until you turn this off or repair it (ProcX offers to at startup).",
-        "Replace");
+        Loc.Get("ReplacementConfirmTitle"),
+        Loc.Get("ReplacementConfirmBody"),
+        Loc.Get("Replace"));
 
     /// <summary>
     /// Writes the registry directly when already elevated, otherwise through an elevated instance.

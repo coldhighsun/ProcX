@@ -25,6 +25,20 @@ public class SettingsViewModelTests
     }
 
     [Fact]
+    public void Language_Changed_IsPersistedAndRestoredByANewViewModel()
+    {
+        // Arrange
+        var viewModel = Create();
+
+        // Act
+        viewModel.Language = AppLanguage.TraditionalChinese;
+
+        // Assert
+        _store.Saved.Language.Should().Be(AppLanguage.TraditionalChinese);
+        Create().Language.Should().Be(AppLanguage.TraditionalChinese);
+    }
+
+    [Fact]
     public void Constructor_StoredSettings_ReflectsThemeAndNearestInterval()
     {
         // Arrange

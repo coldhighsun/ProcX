@@ -4,6 +4,7 @@ using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Media;
+using ProcX.App.Localization;
 using ProcX.App.Services;
 using ProcX.App.ViewModels;
 using ProcX.Application.Settings;
@@ -129,7 +130,7 @@ public partial class MainWindow : FluentWindow
             }
         };
 
-        menu.Items.Add(new MenuItem { Header = "Name", IsCheckable = true, IsChecked = true, IsEnabled = false });
+        menu.Items.Add(new MenuItem { Header = Loc.Get("ColName"), IsCheckable = true, IsChecked = true, IsEnabled = false });
         foreach (var column in ProcessGrid.Columns.Select(GridColumn.GetId).Where(id => id != ProcessColumns.None))
         {
             var header = ProcessGrid.Columns.First(c => GridColumn.GetId(c) == column).Header?.ToString();
@@ -141,7 +142,7 @@ public partial class MainWindow : FluentWindow
         }
 
         menu.Items.Add(new Separator());
-        var reset = new MenuItem { Header = "Show all columns" };
+        var reset = new MenuItem { Header = Loc.Get("ShowAllColumns") };
         reset.Click += (_, _) => Processes.HiddenColumns = ProcessColumns.None;
         menu.Items.Add(reset);
         return menu;

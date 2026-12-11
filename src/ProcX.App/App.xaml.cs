@@ -1,7 +1,10 @@
+using System.Globalization;
 using System.Windows;
+using System.Windows.Markup;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
+using ProcX.App.Localization;
 using ProcX.App.Services;
 using ProcX.App.Startup;
 using ProcX.App.ViewModels;
@@ -83,6 +86,8 @@ public partial class App : System.Windows.Application
             return;
         }
 
+        ApplyLanguage(_host.Services.GetRequiredService<AppSettingsService>().Current.Language);
+
         // Resolve UI-affine services on the UI thread before background services start.
         MainWindow = _host.Services.GetRequiredService<MainWindow>();
         _host.Services.GetRequiredService<SettingsBinder>().Start();
@@ -90,6 +95,26 @@ public partial class App : System.Windows.Application
 
         await _host.StartAsync();
         await _host.Services.GetRequiredService<SettingsViewModel>().CheckReplacementAtStartupAsync();
+    }
+
+    /// <summary>
+    /// Switches the UI culture to the configured language and makes WPF format bound values in it;
+    /// with the system default, bound values follow the Windows regional format instead of WPF's en-US default.
+    /// </summary>
+    /// <param name="language">The configured language.</param>
+    private static void ApplyLanguage(AppLanguage language)
+    {
+        var culture = LanguageResolver.Resolve(language);
+        if (culture is not null)
+        {
+            CultureInfo.CurrentUICulture = culture;
+            CultureInfo.DefaultThreadCurrentUICulture = culture;
+        }
+
+        culture ??= CultureInfo.CurrentCulture;
+        FrameworkElement.LanguageProperty.OverrideMetadata(
+            typeof(FrameworkElement),
+            new FrameworkPropertyMetadata(XmlLanguage.GetLanguage(culture.IetfLanguageTag)));
     }
 
     /// <summary>

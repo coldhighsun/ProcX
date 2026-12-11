@@ -4,6 +4,7 @@
                  xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
                  xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
                  xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+                 xmlns:loc="clr-namespace:ProcX.App.Localization"
                  xmlns:conv="clr-namespace:ProcX.App.Converters"
                  xmlns:vm="clr-namespace:ProcX.App.ViewModels"
                  xmlns:views="clr-namespace:ProcX.App.Views"
@@ -21,7 +22,6 @@
                  WindowStartupLocation="CenterScreen">
     <ui:FluentWindow.Resources>
         <conv:ByteSizeConverter x:Key="ByteSize" />
-        <conv:PriorityNameConverter x:Key="PriorityName" />
         <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
         <conv:DepthToIndentConverter x:Key="DepthIndent" />
 
@@ -86,7 +86,7 @@
         <DockPanel Grid.Row="1" Margin="12,4,12,8" LastChildFill="False">
             <ui:TextBox DockPanel.Dock="Left"
                         Width="320"
-                        PlaceholderText="Search by name, PID, user or path"
+                        PlaceholderText="{loc:Loc SearchPlaceholder}"
                         Text="{Binding Processes.SearchText, UpdateSourceTrigger=PropertyChanged, Delay=300}"
                         ClearButtonEnabled="True"
                         Icon="{ui:SymbolIcon Search24}" />
@@ -94,33 +94,33 @@
             <ui:ToggleSwitch DockPanel.Dock="Left"
                              Margin="16,0,0,0"
                              VerticalAlignment="Center"
-                             Content="Tree view"
-                             ToolTip="Show processes as a parent/child tree. Sorting by a column returns to the flat list."
+                             Content="{loc:Loc TreeView}"
+                             ToolTip="{loc:Loc TreeViewTip}"
                              IsChecked="{Binding Processes.IsTreeView}" />
 
             <ui:ToggleSwitch DockPanel.Dock="Left"
                              Margin="16,0,0,0"
                              VerticalAlignment="Center"
-                             Content="Details"
-                             ToolTip="Show general information, threads, modules and handles of the selected process"
+                             Content="{loc:Loc Details}"
+                             ToolTip="{loc:Loc DetailsTip}"
                              IsChecked="{Binding IsDetailsVisible}" />
 
             <ui:Button DockPanel.Dock="Right"
                        Margin="8,0,0,0"
                        Icon="{ui:SymbolIcon Settings24}"
-                       ToolTip="Settings"
+                       ToolTip="{loc:Loc Settings}"
                        Command="{Binding OpenSettingsCommand}" />
             <ui:Button DockPanel.Dock="Right"
                        Margin="8,0,0,0"
-                       Content="End task"
+                       Content="{loc:Loc EndTask}"
                        Appearance="Danger"
                        Icon="{ui:SymbolIcon Dismiss24}"
-                       ToolTip="End the selected process (Del)"
+                       ToolTip="{loc:Loc EndTaskTip}"
                        Command="{Binding EndTaskCommand}" />
             <ui:Button DockPanel.Dock="Right"
-                       Content="Run as administrator"
+                       Content="{loc:Loc RunAsAdmin}"
                        Icon="{ui:SymbolIcon ShieldKeyhole24}"
-                       ToolTip="Restart ProcX with administrator rights to see and manage all processes"
+                       ToolTip="{loc:Loc RunAsAdminTip}"
                        Command="{Binding RestartAsAdministratorCommand}"
                        Visibility="{Binding CanElevate, Converter={StaticResource BoolToVisibility}}" />
         </DockPanel>
@@ -154,33 +154,33 @@
             </DataGrid.InputBindings>
             <DataGrid.ContextMenu>
                 <ContextMenu>
-                    <MenuItem Header="End task" InputGestureText="Del" Command="{Binding EndTaskCommand}" />
-                    <MenuItem Header="End process tree" InputGestureText="Shift+Del" Command="{Binding EndProcessTreeCommand}" />
+                    <MenuItem Header="{loc:Loc EndTask}" InputGestureText="Del" Command="{Binding EndTaskCommand}" />
+                    <MenuItem Header="{loc:Loc EndProcessTree}" InputGestureText="Shift+Del" Command="{Binding EndProcessTreeCommand}" />
                     <Separator />
-                    <MenuItem Header="Set priority">
-                        <MenuItem Header="Realtime" Command="{Binding SetPriorityCommand}" CommandParameter="{x:Static domain:ProcessPriority.Realtime}" />
-                        <MenuItem Header="High" Command="{Binding SetPriorityCommand}" CommandParameter="{x:Static domain:ProcessPriority.High}" />
-                        <MenuItem Header="Above normal" Command="{Binding SetPriorityCommand}" CommandParameter="{x:Static domain:ProcessPriority.AboveNormal}" />
-                        <MenuItem Header="Normal" Command="{Binding SetPriorityCommand}" CommandParameter="{x:Static domain:ProcessPriority.Normal}" />
-                        <MenuItem Header="Below normal" Command="{Binding SetPriorityCommand}" CommandParameter="{x:Static domain:ProcessPriority.BelowNormal}" />
-                        <MenuItem Header="Low" Command="{Binding SetPriorityCommand}" CommandParameter="{x:Static domain:ProcessPriority.Idle}" />
+                    <MenuItem Header="{loc:Loc SetPriority}">
+                        <MenuItem Header="{loc:Loc ProcessPriority_Realtime}" Command="{Binding SetPriorityCommand}" CommandParameter="{x:Static domain:ProcessPriority.Realtime}" />
+                        <MenuItem Header="{loc:Loc ProcessPriority_High}" Command="{Binding SetPriorityCommand}" CommandParameter="{x:Static domain:ProcessPriority.High}" />
+                        <MenuItem Header="{loc:Loc ProcessPriority_AboveNormal}" Command="{Binding SetPriorityCommand}" CommandParameter="{x:Static domain:ProcessPriority.AboveNormal}" />
+                        <MenuItem Header="{loc:Loc ProcessPriority_Normal}" Command="{Binding SetPriorityCommand}" CommandParameter="{x:Static domain:ProcessPriority.Normal}" />
+                        <MenuItem Header="{loc:Loc ProcessPriority_BelowNormal}" Command="{Binding SetPriorityCommand}" CommandParameter="{x:Static domain:ProcessPriority.BelowNormal}" />
+                        <MenuItem Header="{loc:Loc ProcessPriority_Idle}" Command="{Binding SetPriorityCommand}" CommandParameter="{x:Static domain:ProcessPriority.Idle}" />
                     </MenuItem>
-                    <MenuItem Header="Set affinity…" Command="{Binding SetAffinityCommand}" />
+                    <MenuItem Header="{loc:Loc SetAffinity}" Command="{Binding SetAffinityCommand}" />
                     <Separator />
-                    <MenuItem Header="Open file location" Command="{Binding OpenFileLocationCommand}" />
-                    <MenuItem Header="Copy PID" Command="{Binding CopyPidCommand}" />
-                    <MenuItem Header="Copy path" Command="{Binding CopyPathCommand}" />
+                    <MenuItem Header="{loc:Loc OpenFileLocation}" Command="{Binding OpenFileLocationCommand}" />
+                    <MenuItem Header="{loc:Loc CopyPid}" Command="{Binding CopyPidCommand}" />
+                    <MenuItem Header="{loc:Loc CopyPath}" Command="{Binding CopyPathCommand}" />
                     <Separator Visibility="{Binding Processes.IsTreeView, Converter={StaticResource BoolToVisibility}}" />
-                    <MenuItem Header="Expand all"
+                    <MenuItem Header="{loc:Loc ExpandAll}"
                               Command="{Binding Processes.ExpandAllCommand}"
                               Visibility="{Binding Processes.IsTreeView, Converter={StaticResource BoolToVisibility}}" />
-                    <MenuItem Header="Collapse all"
+                    <MenuItem Header="{loc:Loc CollapseAll}"
                               Command="{Binding Processes.CollapseAllCommand}"
                               Visibility="{Binding Processes.IsTreeView, Converter={StaticResource BoolToVisibility}}" />
                 </ContextMenu>
             </DataGrid.ContextMenu>
             <DataGrid.Columns>
-                <DataGridTemplateColumn Header="Name" Width="260" SortMemberPath="Name">
+                <DataGridTemplateColumn Header="{loc:Loc ColName}" Width="260" SortMemberPath="Name">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate DataType="vm:ProcessRowViewModel">
                             <StackPanel Orientation="Horizontal" Margin="{Binding Depth, Converter={StaticResource DepthIndent}}">
@@ -193,17 +193,17 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
-                <DataGridTextColumn Header="PID" svc:GridColumn.Id="Pid" Width="90" Binding="{Binding Pid}" ElementStyle="{StaticResource RightAligned}" />
-                <DataGridTextColumn Header="Description" svc:GridColumn.Id="Description" Width="240" Binding="{Binding Description}" />
-                <DataGridTextColumn Header="CPU %" svc:GridColumn.Id="Cpu" Width="95" Binding="{Binding CpuPercent, StringFormat=0.0}" ElementStyle="{StaticResource RightAligned}" />
-                <DataGridTextColumn Header="Memory" svc:GridColumn.Id="Memory" Width="110" Binding="{Binding MemoryBytes, Converter={StaticResource ByteSize}}" SortMemberPath="MemoryBytes" ElementStyle="{StaticResource RightAligned}" />
-                <DataGridTextColumn Header="Commit" svc:GridColumn.Id="Commit" Width="110" Binding="{Binding CommitBytes, Converter={StaticResource ByteSize}}" SortMemberPath="CommitBytes" ElementStyle="{StaticResource RightAligned}" />
-                <DataGridTextColumn Header="Threads" svc:GridColumn.Id="Threads" Width="100" Binding="{Binding ThreadCount}" ElementStyle="{StaticResource RightAligned}" />
-                <DataGridTextColumn Header="Handles" svc:GridColumn.Id="Handles" Width="100" Binding="{Binding HandleCount}" ElementStyle="{StaticResource RightAligned}" />
-                <DataGridTextColumn Header="Priority" svc:GridColumn.Id="Priority" Width="125" Binding="{Binding Priority, Converter={StaticResource PriorityName}}" SortMemberPath="Priority" />
-                <DataGridTextColumn Header="User" svc:GridColumn.Id="User" Width="120" Binding="{Binding UserName}" />
-                <DataGridTextColumn Header="Session" svc:GridColumn.Id="Session" Width="95" Binding="{Binding SessionId}" ElementStyle="{StaticResource RightAligned}" />
-                <DataGridTextColumn Header="Path" svc:GridColumn.Id="Path" Width="*" MinWidth="200" Binding="{Binding ImagePath}" />
+                <DataGridTextColumn Header="{loc:Loc ColPid}" svc:GridColumn.Id="Pid" Width="90" Binding="{Binding Pid}" ElementStyle="{StaticResource RightAligned}" />
+                <DataGridTextColumn Header="{loc:Loc ColDescription}" svc:GridColumn.Id="Description" Width="240" Binding="{Binding Description}" />
+                <DataGridTextColumn Header="{loc:Loc ColCpuPercent}" svc:GridColumn.Id="Cpu" Width="95" Binding="{Binding CpuPercent, StringFormat=0.0}" ElementStyle="{StaticResource RightAligned}" />
+                <DataGridTextColumn Header="{loc:Loc ColMemory}" svc:GridColumn.Id="Memory" Width="110" Binding="{Binding MemoryBytes, Converter={StaticResource ByteSize}}" SortMemberPath="MemoryBytes" ElementStyle="{StaticResource RightAligned}" />
+                <DataGridTextColumn Header="{loc:Loc ColCommit}" svc:GridColumn.Id="Commit" Width="110" Binding="{Binding CommitBytes, Converter={StaticResource ByteSize}}" SortMemberPath="CommitBytes" ElementStyle="{StaticResource RightAligned}" />
+                <DataGridTextColumn Header="{loc:Loc ColThreads}" svc:GridColumn.Id="Threads" Width="100" Binding="{Binding ThreadCount}" ElementStyle="{StaticResource RightAligned}" />
+                <DataGridTextColumn Header="{loc:Loc ColHandles}" svc:GridColumn.Id="Handles" Width="100" Binding="{Binding HandleCount}" ElementStyle="{StaticResource RightAligned}" />
+                <DataGridTextColumn Header="{loc:Loc ColPriority}" svc:GridColumn.Id="Priority" Width="125" Binding="{Binding Priority, Converter={StaticResource EnumName}}" SortMemberPath="Priority" />
+                <DataGridTextColumn Header="{loc:Loc ColUser}" svc:GridColumn.Id="User" Width="120" Binding="{Binding UserName}" />
+                <DataGridTextColumn Header="{loc:Loc ColSession}" svc:GridColumn.Id="Session" Width="95" Binding="{Binding SessionId}" ElementStyle="{StaticResource RightAligned}" />
+                <DataGridTextColumn Header="{loc:Loc ColPath}" svc:GridColumn.Id="Path" Width="*" MinWidth="200" Binding="{Binding ImagePath}" />
             </DataGrid.Columns>
         </DataGrid>
 
@@ -245,8 +245,8 @@
 
         <!-- Status bar -->
         <StackPanel Grid.Row="5" Margin="16,6" Orientation="Horizontal">
-            <TextBlock Text="{Binding Processes.ProcessCount, StringFormat=Processes: {0}}" />
-            <TextBlock Margin="24,0,0,0" Text="{Binding Processes.TotalCpuPercent, StringFormat=CPU: {0:0}%}" />
+            <TextBlock Text="{Binding Processes.ProcessCount, Converter={StaticResource LocFormat}, ConverterParameter=StatusProcesses}" />
+            <TextBlock Margin="24,0,0,0" Text="{Binding Processes.TotalCpuPercent, Converter={StaticResource LocFormat}, ConverterParameter=StatusCpu}" />
         </StackPanel>
     </Grid>
 </ui:FluentWindow>

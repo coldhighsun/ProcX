@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Text;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using ProcX.App.Localization;
 using ProcX.App.Services;
 using ProcX.Application.Processes;
 using ProcX.Application.Security;
@@ -110,7 +111,7 @@ public sealed partial class MainWindowViewModel : ObservableObject
     /// <summary>
     /// Gets the window title.
     /// </summary>
-    public string Title => IsElevated ? "ProcX (Administrator)" : "ProcX";
+    public string Title => IsElevated ? Loc.Get("TitleAdministrator") : "ProcX";
 
     /// <summary>
     /// Gets the currently selected row.
@@ -131,9 +132,9 @@ public sealed partial class MainWindowViewModel : ObservableObject
 
         if (CriticalProcesses.IsCritical(row.Pid, row.Name)
             && !await _shell.ConfirmAsync(
-                "End critical process?",
-                $"{row.Name} (PID {row.Pid}) is a critical system process. Ending it will make Windows unusable or shut it down.\n\nEnd it anyway?",
-                "End process").ConfigureAwait(true))
+                Loc.Get("CriticalEndTitle"),
+                Loc.Format("CriticalEndBody", row.Name, row.Pid),
+                Loc.Get("EndProcess")).ConfigureAwait(true))
         {
             return;
         }
@@ -162,17 +163,15 @@ public sealed partial class MainWindowViewModel : ObservableObject
             return;
         }
 
-        var message = new StringBuilder()
-            .Append(CultureInfo.CurrentCulture, $"End {row.Name} (PID {row.Pid}) and its descendants? ")
-            .Append(CultureInfo.CurrentCulture, $"{tree.Count} process(es) will be ended. Unsaved data will be lost.");
+        var message = new StringBuilder(Loc.Format("EndTreeBody", row.Name, row.Pid, tree.Count));
 
         var critical = tree.Where(CriticalProcesses.IsCritical).Select(static p => p.Name).Distinct().ToList();
         if (critical.Count > 0)
         {
-            message.Append(CultureInfo.CurrentCulture, $"\n\nThe tree contains critical system processes ({string.Join(", ", critical)}). Ending them will make Windows unusable or shut it down.");
+            message.Append("\n\n").Append(Loc.Format("EndTreeCritical", string.Join(", ", critical)));
         }
 
-        if (!await _shell.ConfirmAsync("End process tree?", message.ToString(), "End process tree").ConfigureAwait(true))
+        if (!await _shell.ConfirmAsync(Loc.Get("EndTreeTitle"), message.ToString(), Loc.Get("EndProcessTree")).ConfigureAwait(true))
         {
             return;
         }
@@ -197,10 +196,8 @@ public sealed partial class MainWindowViewModel : ObservableObject
 
         if (priority == ProcessPriority.Realtime)
         {
-            var message = IsElevated
-                ? "Realtime priority can starve the mouse, keyboard and disk drivers and freeze Windows."
-                : "Realtime priority needs administrator rights. Without them Windows applies High priority instead.";
-            if (!await _shell.ConfirmAsync($"Set {row.Name} to Realtime?", $"{message}\n\nContinue?", "Set Realtime").ConfigureAwait(true))
+            var message = Loc.Get(IsElevated ? "RealtimeBodyElevated" : "RealtimeBodyNotElevated");
+            if (!await _shell.ConfirmAsync(Loc.Format("RealtimeTitle", row.Name), message, Loc.Get("SetRealtime")).ConfigureAwait(true))
             {
                 return;
             }
@@ -208,7 +205,7 @@ public sealed partial class MainWindowViewModel : ObservableObject
 
         var result = await Task.Run(() => _controller.SetPriority(row.Key, priority)).ConfigureAwait(true);
         await RefreshAsync().ConfigureAwait(true);
-        await ReportOperationFailureAsync(result.Status, result.ErrorCode, row, "set the priority of").ConfigureAwait(true);
+        await ReportOperationFailureAsync(result.Status, result.ErrorCode, row, "ActionSetPriority").ConfigureAwait(true);
     }
 
     /// <summary>
@@ -226,7 +223,7 @@ public sealed partial class MainWindowViewModel : ObservableObject
         var current = await Task.Run(() => _controller.GetAffinity(row.Key)).ConfigureAwait(true);
         if (current.Value is not { } info)
         {
-            await ReportOperationFailureAsync(current.Status, current.ErrorCode, row, "read the affinity of").ConfigureAwait(true);
+            await ReportOperationFailureAsync(current.Status, current.ErrorCode, row, "ActionReadAffinity").ConfigureAwait(true);
             return;
         }
 
@@ -237,7 +234,7 @@ public sealed partial class MainWindowViewModel : ObservableObject
         }
 
         var result = await Task.Run(() => _controller.SetAffinity(row.Key, mask)).ConfigureAwait(true);
-        await ReportOperationFailureAsync(result.Status, result.ErrorCode, row, "set the affinity of").ConfigureAwait(true);
+        await ReportOperationFailureAsync(result.Status, result.ErrorCode, row, "ActionSetAffinity").ConfigureAwait(true);
     }
 
     /// <summary>
@@ -246,9 +243,9 @@ public sealed partial class MainWindowViewModel : ObservableObject
     /// <param name="status">The outcome.</param>
     /// <param name="errorCode">The Win32 error code.</param>
     /// <param name="row">The affected process.</param>
-    /// <param name="action">The attempted action in the form "set the priority of".</param>
+    /// <param name="actionKey">The resource key of the attempted action, e.g. <c>ActionSetPriority</c>; its text takes the target as <c>{0}</c>.</param>
     /// <returns>A task that completes when the user has dismissed the message.</returns>
-    private async Task ReportOperationFailureAsync(ProcessOperationStatus status, int errorCode, ProcessRowViewModel row, string action)
+    private async Task ReportOperationFailureAsync(ProcessOperationStatus status, int errorCode, ProcessRowViewModel row, string actionKey)
     {
         if (status == ProcessOperationStatus.Succeeded)
         {
@@ -256,13 +253,14 @@ public sealed partial class MainWindowViewModel : ObservableObject
         }
 
         var target = $"{row.Name} (PID {row.Pid})";
+        var action = Loc.Format(actionKey, target);
         switch (status)
         {
             case ProcessOperationStatus.AccessDenied when !IsElevated:
                 if (await _shell.ConfirmAsync(
-                    "Access denied",
-                    $"Cannot {action} {target}: access denied.\n\nRestart ProcX as administrator and try again?",
-                    "Restart as administrator").ConfigureAwait(true))
+                    Loc.Get("AccessDeniedTitle"),
+                    Loc.Format("AccessDeniedRestartBody", action),
+                    Loc.Get("RestartAsAdmin")).ConfigureAwait(true))
                 {
                     RestartAsAdministrator();
                 }
@@ -270,19 +268,19 @@ public sealed partial class MainWindowViewModel : ObservableObject
                 return;
 
             case ProcessOperationStatus.AccessDenied:
-                await _shell.ShowMessageAsync("Access denied", $"Cannot {action} {target}: access denied, even with administrator rights. The process is protected.").ConfigureAwait(true);
+                await _shell.ShowMessageAsync(Loc.Get("AccessDeniedTitle"), Loc.Format("AccessDeniedProtectedBody", action)).ConfigureAwait(true);
                 return;
 
             case ProcessOperationStatus.NotFound:
-                await _shell.ShowMessageAsync("Process not found", $"{target} has already exited.").ConfigureAwait(true);
+                await _shell.ShowMessageAsync(Loc.Get("ProcessNotFoundTitle"), Loc.Format("ProcessExitedBody", target)).ConfigureAwait(true);
                 return;
 
             case ProcessOperationStatus.Unsupported:
-                await _shell.ShowMessageAsync("Not supported", "Processor affinity is not supported on systems with more than one processor group (more than 64 logical processors).").ConfigureAwait(true);
+                await _shell.ShowMessageAsync(Loc.Get("NotSupportedTitle"), Loc.Get("AffinityUnsupportedBody")).ConfigureAwait(true);
                 return;
 
             default:
-                await _shell.ShowMessageAsync("Operation failed", $"Cannot {action} {target}: {new Win32Exception(errorCode).Message}").ConfigureAwait(true);
+                await _shell.ShowMessageAsync(Loc.Get("OperationFailedTitle"), Loc.Format("OperationFailedBody", action, new Win32Exception(errorCode).Message)).ConfigureAwait(true);
                 return;
         }
     }
@@ -375,20 +373,20 @@ public sealed partial class MainWindowViewModel : ObservableObject
 
         var lines = failures
             .Take(MaxListedFailures)
-            .Select(f => $"• {names.GetValueOrDefault(f.Key, "?")} (PID {f.Key.Pid}): {Describe(f)}");
+            .Select(f => Loc.Format("FailureLine", names.GetValueOrDefault(f.Key, "?"), f.Key.Pid, Describe(f)));
         var message = string.Join('\n', lines);
         if (failures.Count > MaxListedFailures)
         {
-            message += $"\n… and {failures.Count - MaxListedFailures} more.";
+            message += "\n" + Loc.Format("FailureMore", failures.Count - MaxListedFailures);
         }
 
         var deniedOnly = failures.All(static f => f.Status == TerminationStatus.AccessDenied);
         if (deniedOnly && !IsElevated)
         {
             if (await _shell.ConfirmAsync(
-                "Access denied",
-                $"{message}\n\nRestart ProcX as administrator and try again?",
-                "Restart as administrator").ConfigureAwait(true))
+                Loc.Get("AccessDeniedTitle"),
+                Loc.Format("FailureRestartBody", message),
+                Loc.Get("RestartAsAdmin")).ConfigureAwait(true))
             {
                 RestartAsAdministrator();
             }
@@ -396,7 +394,7 @@ public sealed partial class MainWindowViewModel : ObservableObject
             return;
         }
 
-        await _shell.ShowMessageAsync("Could not end process", message).ConfigureAwait(true);
+        await _shell.ShowMessageAsync(Loc.Get("CouldNotEndTitle"), message).ConfigureAwait(true);
     }
 
     /// <summary>
@@ -406,7 +404,7 @@ public sealed partial class MainWindowViewModel : ObservableObject
     /// <returns>A short explanation.</returns>
     private static string Describe(TerminationResult result) => result.Status switch
     {
-        TerminationStatus.AccessDenied => "access denied",
+        TerminationStatus.AccessDenied => Loc.Get("FailureAccessDenied"),
         _ => new Win32Exception(result.ErrorCode).Message,
     };
 

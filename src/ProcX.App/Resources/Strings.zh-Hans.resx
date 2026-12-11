@@ -1,0 +1,428 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="SearchPlaceholder" xml:space="preserve">
+    <value>按名称、PID、用户或路径搜索</value>
+  </data>
+  <data name="TreeView" xml:space="preserve">
+    <value>树状视图</value>
+  </data>
+  <data name="TreeViewTip" xml:space="preserve">
+    <value>以父子关系树显示进程。按列排序会返回平铺列表。</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>详细信息</value>
+  </data>
+  <data name="DetailsTip" xml:space="preserve">
+    <value>显示所选进程的常规信息、线程、模块和句柄</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="EndTask" xml:space="preserve">
+    <value>结束任务</value>
+  </data>
+  <data name="EndTaskTip" xml:space="preserve">
+    <value>结束所选进程 (Del)</value>
+  </data>
+  <data name="RunAsAdmin" xml:space="preserve">
+    <value>以管理员身份运行</value>
+  </data>
+  <data name="RunAsAdminTip" xml:space="preserve">
+    <value>以管理员权限重新启动 ProcX，以查看和管理所有进程</value>
+  </data>
+  <data name="EndProcessTree" xml:space="preserve">
+    <value>结束进程树</value>
+  </data>
+  <data name="SetPriority" xml:space="preserve">
+    <value>设置优先级</value>
+  </data>
+  <data name="ProcessPriority_Realtime" xml:space="preserve">
+    <value>实时</value>
+  </data>
+  <data name="ProcessPriority_High" xml:space="preserve">
+    <value>高</value>
+  </data>
+  <data name="ProcessPriority_AboveNormal" xml:space="preserve">
+    <value>高于正常</value>
+  </data>
+  <data name="ProcessPriority_Normal" xml:space="preserve">
+    <value>正常</value>
+  </data>
+  <data name="ProcessPriority_BelowNormal" xml:space="preserve">
+    <value>低于正常</value>
+  </data>
+  <data name="ProcessPriority_Idle" xml:space="preserve">
+    <value>低</value>
+  </data>
+  <data name="SetAffinity" xml:space="preserve">
+    <value>设置相关性…</value>
+  </data>
+  <data name="OpenFileLocation" xml:space="preserve">
+    <value>打开文件所在的位置</value>
+  </data>
+  <data name="CopyPid" xml:space="preserve">
+    <value>复制 PID</value>
+  </data>
+  <data name="CopyPath" xml:space="preserve">
+    <value>复制路径</value>
+  </data>
+  <data name="ExpandAll" xml:space="preserve">
+    <value>全部展开</value>
+  </data>
+  <data name="CollapseAll" xml:space="preserve">
+    <value>全部折叠</value>
+  </data>
+  <data name="ColName" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="ColPid" xml:space="preserve">
+    <value>PID</value>
+  </data>
+  <data name="ColDescription" xml:space="preserve">
+    <value>描述</value>
+  </data>
+  <data name="ColCpuPercent" xml:space="preserve">
+    <value>CPU %</value>
+  </data>
+  <data name="ColMemory" xml:space="preserve">
+    <value>内存</value>
+  </data>
+  <data name="ColCommit" xml:space="preserve">
+    <value>提交大小</value>
+  </data>
+  <data name="ColThreads" xml:space="preserve">
+    <value>线程</value>
+  </data>
+  <data name="ColHandles" xml:space="preserve">
+    <value>句柄</value>
+  </data>
+  <data name="ColPriority" xml:space="preserve">
+    <value>优先级</value>
+  </data>
+  <data name="ColUser" xml:space="preserve">
+    <value>用户</value>
+  </data>
+  <data name="ColSession" xml:space="preserve">
+    <value>会话</value>
+  </data>
+  <data name="ColPath" xml:space="preserve">
+    <value>路径</value>
+  </data>
+  <data name="TabGeneral" xml:space="preserve">
+    <value>常规</value>
+  </data>
+  <data name="TabModules" xml:space="preserve">
+    <value>模块</value>
+  </data>
+  <data name="FieldProcess" xml:space="preserve">
+    <value>进程</value>
+  </data>
+  <data name="FieldParent" xml:space="preserve">
+    <value>父进程</value>
+  </data>
+  <data name="FieldCommandLine" xml:space="preserve">
+    <value>命令行</value>
+  </data>
+  <data name="FieldStarted" xml:space="preserve">
+    <value>启动时间</value>
+  </data>
+  <data name="FieldArchitecture" xml:space="preserve">
+    <value>体系结构</value>
+  </data>
+  <data name="FieldElevated" xml:space="preserve">
+    <value>已提升权限</value>
+  </data>
+  <data name="FieldIntegrity" xml:space="preserve">
+    <value>完整性级别</value>
+  </data>
+  <data name="FieldCompanyVersion" xml:space="preserve">
+    <value>公司 / 版本</value>
+  </data>
+  <data name="ColTid" xml:space="preserve">
+    <value>TID</value>
+  </data>
+  <data name="ColStartAddress" xml:space="preserve">
+    <value>起始地址</value>
+  </data>
+  <data name="ColState" xml:space="preserve">
+    <value>状态</value>
+  </data>
+  <data name="ColWaitReason" xml:space="preserve">
+    <value>等待原因</value>
+  </data>
+  <data name="ColBase" xml:space="preserve">
+    <value>基本</value>
+  </data>
+  <data name="ColCpuTime" xml:space="preserve">
+    <value>CPU 时间</value>
+  </data>
+  <data name="ColContextSwitches" xml:space="preserve">
+    <value>上下文切换</value>
+  </data>
+  <data name="ColCreated" xml:space="preserve">
+    <value>创建时间</value>
+  </data>
+  <data name="ColBaseAddress" xml:space="preserve">
+    <value>基址</value>
+  </data>
+  <data name="ColSize" xml:space="preserve">
+    <value>大小</value>
+  </data>
+  <data name="ColCompany" xml:space="preserve">
+    <value>公司</value>
+  </data>
+  <data name="ColVersion" xml:space="preserve">
+    <value>版本</value>
+  </data>
+  <data name="ColHandle" xml:space="preserve">
+    <value>句柄</value>
+  </data>
+  <data name="ColType" xml:space="preserve">
+    <value>类型</value>
+  </data>
+  <data name="ColAccess" xml:space="preserve">
+    <value>访问权限</value>
+  </data>
+  <data name="HandleFilterPlaceholder" xml:space="preserve">
+    <value>按类型或名称筛选</value>
+  </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>刷新</value>
+  </data>
+  <data name="AffinityPrompt" xml:space="preserve">
+    <value>允许此进程在以下处理器上运行：</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>全选</value>
+  </data>
+  <data name="None" xml:space="preserve">
+    <value>全不选</value>
+  </data>
+  <data name="OK" xml:space="preserve">
+    <value>确定</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Appearance" xml:space="preserve">
+    <value>外观</value>
+  </data>
+  <data name="UpdateSpeed" xml:space="preserve">
+    <value>更新速度</value>
+  </data>
+  <data name="TaskManager" xml:space="preserve">
+    <value>任务管理器</value>
+  </data>
+  <data name="ReplaceTaskManager" xml:space="preserve">
+    <value>替换 Windows 任务管理器 (Ctrl+Shift+Esc)</value>
+  </data>
+  <data name="UseThisProcX" xml:space="preserve">
+    <value>使用此 ProcX</value>
+  </data>
+  <data name="ReplaceNeedsAdmin" xml:space="preserve">
+    <value>更改此项需要管理员权限，并会显示 Windows 权限提示。</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="LanguageRestartHint" xml:space="preserve">
+    <value>更改语言后需重启 ProcX 才能生效。</value>
+  </data>
+  <data name="StatusProcesses" xml:space="preserve">
+    <value>进程数：{0}</value>
+  </data>
+  <data name="StatusCpu" xml:space="preserve">
+    <value>CPU：{0:0}%</value>
+  </data>
+  <data name="ShowAllColumns" xml:space="preserve">
+    <value>显示所有列</value>
+  </data>
+  <data name="TitleAdministrator" xml:space="preserve">
+    <value>ProcX（管理员）</value>
+  </data>
+  <data name="CriticalEndTitle" xml:space="preserve">
+    <value>结束关键进程？</value>
+  </data>
+  <data name="CriticalEndBody" xml:space="preserve">
+    <value>{0} (PID {1}) 是关键系统进程。结束它会导致 Windows 无法使用或关机。
+
+仍要结束吗？</value>
+  </data>
+  <data name="EndProcess" xml:space="preserve">
+    <value>结束进程</value>
+  </data>
+  <data name="EndTreeTitle" xml:space="preserve">
+    <value>结束进程树？</value>
+  </data>
+  <data name="EndTreeBody" xml:space="preserve">
+    <value>结束 {0} (PID {1}) 及其所有子进程吗？将结束 {2} 个进程，未保存的数据将丢失。</value>
+  </data>
+  <data name="EndTreeCritical" xml:space="preserve">
+    <value>进程树中包含关键系统进程 ({0})。结束它们会导致 Windows 无法使用或关机。</value>
+  </data>
+  <data name="RealtimeTitle" xml:space="preserve">
+    <value>将 {0} 设为实时优先级？</value>
+  </data>
+  <data name="RealtimeBodyElevated" xml:space="preserve">
+    <value>实时优先级可能使鼠标、键盘和磁盘驱动程序得不到 CPU 时间，导致 Windows 卡死。
+
+是否继续？</value>
+  </data>
+  <data name="RealtimeBodyNotElevated" xml:space="preserve">
+    <value>实时优先级需要管理员权限，否则 Windows 将改用“高”优先级。
+
+是否继续？</value>
+  </data>
+  <data name="SetRealtime" xml:space="preserve">
+    <value>设为实时</value>
+  </data>
+  <data name="ActionSetPriority" xml:space="preserve">
+    <value>设置 {0} 的优先级</value>
+  </data>
+  <data name="ActionReadAffinity" xml:space="preserve">
+    <value>读取 {0} 的相关性</value>
+  </data>
+  <data name="ActionSetAffinity" xml:space="preserve">
+    <value>设置 {0} 的相关性</value>
+  </data>
+  <data name="AccessDeniedTitle" xml:space="preserve">
+    <value>访问被拒绝</value>
+  </data>
+  <data name="AccessDeniedRestartBody" xml:space="preserve">
+    <value>无法{0}：访问被拒绝。
+
+是否以管理员身份重新启动 ProcX 并重试？</value>
+  </data>
+  <data name="RestartAsAdmin" xml:space="preserve">
+    <value>以管理员身份重启</value>
+  </data>
+  <data name="AccessDeniedProtectedBody" xml:space="preserve">
+    <value>无法{0}：即使使用管理员权限也被拒绝访问。该进程受到保护。</value>
+  </data>
+  <data name="ProcessNotFoundTitle" xml:space="preserve">
+    <value>未找到进程</value>
+  </data>
+  <data name="ProcessExitedBody" xml:space="preserve">
+    <value>{0} 已经退出。</value>
+  </data>
+  <data name="NotSupportedTitle" xml:space="preserve">
+    <value>不支持</value>
+  </data>
+  <data name="AffinityUnsupportedBody" xml:space="preserve">
+    <value>不支持在具有多个处理器组（超过 64 个逻辑处理器）的系统上设置处理器相关性。</value>
+  </data>
+  <data name="OperationFailedTitle" xml:space="preserve">
+    <value>操作失败</value>
+  </data>
+  <data name="OperationFailedBody" xml:space="preserve">
+    <value>无法{0}：{1}</value>
+  </data>
+  <data name="FailureLine" xml:space="preserve">
+    <value>• {0} (PID {1})：{2}</value>
+  </data>
+  <data name="FailureMore" xml:space="preserve">
+    <value>…另有 {0} 个。</value>
+  </data>
+  <data name="FailureAccessDenied" xml:space="preserve">
+    <value>访问被拒绝</value>
+  </data>
+  <data name="FailureRestartBody" xml:space="preserve">
+    <value>{0}
+
+是否以管理员身份重新启动 ProcX 并重试？</value>
+  </data>
+  <data name="CouldNotEndTitle" xml:space="preserve">
+    <value>无法结束进程</value>
+  </data>
+  <data name="ParentNonExistent" xml:space="preserve">
+    <value>不存在的进程 ({0})</value>
+  </data>
+  <data name="DetailsAccessDenied" xml:space="preserve">
+    <value>访问被拒绝。请以管理员身份运行 ProcX 以查看此信息。</value>
+  </data>
+  <data name="DetailsProcessExited" xml:space="preserve">
+    <value>该进程已退出。</value>
+  </data>
+  <data name="AffinityTitle" xml:space="preserve">
+    <value>处理器相关性：{0}</value>
+  </data>
+  <data name="IntervalSeconds" xml:space="preserve">
+    <value>{0} 秒</value>
+  </data>
+  <data name="ReplacementDisabled" xml:space="preserve">
+    <value>Windows 将打开其自带的任务管理器。</value>
+  </data>
+  <data name="ReplacementEnabled" xml:space="preserve">
+    <value>Ctrl+Shift+Esc 和 taskmgr.exe 将打开 ProcX。</value>
+  </data>
+  <data name="ReplacementOther" xml:space="preserve">
+    <value>任务管理器已被其他程序替换：{0}</value>
+  </data>
+  <data name="ReplacementBroken" xml:space="preserve">
+    <value>任务管理器已被替换为一个不再存在的文件 ({0})，因此完全无法启动。请选择“使用此 ProcX”或关闭该选项。</value>
+  </data>
+  <data name="ReplacementBrokenTitle" xml:space="preserve">
+    <value>任务管理器替换已损坏</value>
+  </data>
+  <data name="ReplacementBrokenBody" xml:space="preserve">
+    <value>Windows 被设置为打开 {0} 来代替任务管理器，但该文件已不存在，因此按 Ctrl+Shift+Esc 没有任何反应。
+
+是否将其指向当前这份 ProcX？</value>
+  </data>
+  <data name="Repair" xml:space="preserve">
+    <value>修复</value>
+  </data>
+  <data name="ReplacementChangeFailedTitle" xml:space="preserve">
+    <value>无法更改任务管理器替换设置</value>
+  </data>
+  <data name="ReplacementNeedsAdminBody" xml:space="preserve">
+    <value>更改此设置需要管理员权限。</value>
+  </data>
+  <data name="ReplacementNoEffectBody" xml:space="preserve">
+    <value>更改未生效。Windows 可能阻止了对注册表的写入。</value>
+  </data>
+  <data name="ReplacementConfirmTitle" xml:space="preserve">
+    <value>替换 Windows 任务管理器？</value>
+  </data>
+  <data name="ReplacementConfirmBody" xml:space="preserve">
+    <value>Ctrl+Shift+Esc、任务栏菜单和 taskmgr.exe 将打开 ProcX，而不是 Windows 任务管理器；启用期间无法启动 Windows 任务管理器。
+
+此操作需要管理员权限。如果移动或删除 ProcX，任务管理器将无法打开，直到关闭此选项或修复它（ProcX 会在启动时提示修复）。</value>
+  </data>
+  <data name="Replace" xml:space="preserve">
+    <value>替换</value>
+  </data>
+  <data name="AppTheme_System" xml:space="preserve">
+    <value>跟随系统</value>
+  </data>
+  <data name="AppTheme_Light" xml:space="preserve">
+    <value>浅色</value>
+  </data>
+  <data name="AppTheme_Dark" xml:space="preserve">
+    <value>深色</value>
+  </data>
+  <data name="AppLanguage_System" xml:space="preserve">
+    <value>跟随系统</value>
+  </data>
+  <data name="AppLanguage_English" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="AppLanguage_SimplifiedChinese" xml:space="preserve">
+    <value>简体中文</value>
+  </data>
+  <data name="AppLanguage_TraditionalChinese" xml:space="preserve">
+    <value>繁體中文</value>
+  </data>
+</root>

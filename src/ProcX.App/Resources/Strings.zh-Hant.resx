@@ -1,0 +1,428 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="SearchPlaceholder" xml:space="preserve">
+    <value>依名稱、PID、使用者或路徑搜尋</value>
+  </data>
+  <data name="TreeView" xml:space="preserve">
+    <value>樹狀檢視</value>
+  </data>
+  <data name="TreeViewTip" xml:space="preserve">
+    <value>以父子關係樹狀顯示處理程序。依資料行排序會回到一般清單。</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>詳細資料</value>
+  </data>
+  <data name="DetailsTip" xml:space="preserve">
+    <value>顯示所選處理程序的一般資訊、執行緒、模組和控制代碼</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="EndTask" xml:space="preserve">
+    <value>結束工作</value>
+  </data>
+  <data name="EndTaskTip" xml:space="preserve">
+    <value>結束所選處理程序 (Del)</value>
+  </data>
+  <data name="RunAsAdmin" xml:space="preserve">
+    <value>以系統管理員身分執行</value>
+  </data>
+  <data name="RunAsAdminTip" xml:space="preserve">
+    <value>以系統管理員權限重新啟動 ProcX，以檢視和管理所有處理程序</value>
+  </data>
+  <data name="EndProcessTree" xml:space="preserve">
+    <value>結束處理程序樹狀結構</value>
+  </data>
+  <data name="SetPriority" xml:space="preserve">
+    <value>設定優先順序</value>
+  </data>
+  <data name="ProcessPriority_Realtime" xml:space="preserve">
+    <value>即時</value>
+  </data>
+  <data name="ProcessPriority_High" xml:space="preserve">
+    <value>高</value>
+  </data>
+  <data name="ProcessPriority_AboveNormal" xml:space="preserve">
+    <value>高於正常</value>
+  </data>
+  <data name="ProcessPriority_Normal" xml:space="preserve">
+    <value>正常</value>
+  </data>
+  <data name="ProcessPriority_BelowNormal" xml:space="preserve">
+    <value>低於正常</value>
+  </data>
+  <data name="ProcessPriority_Idle" xml:space="preserve">
+    <value>低</value>
+  </data>
+  <data name="SetAffinity" xml:space="preserve">
+    <value>設定同質性…</value>
+  </data>
+  <data name="OpenFileLocation" xml:space="preserve">
+    <value>開啟檔案位置</value>
+  </data>
+  <data name="CopyPid" xml:space="preserve">
+    <value>複製 PID</value>
+  </data>
+  <data name="CopyPath" xml:space="preserve">
+    <value>複製路徑</value>
+  </data>
+  <data name="ExpandAll" xml:space="preserve">
+    <value>全部展開</value>
+  </data>
+  <data name="CollapseAll" xml:space="preserve">
+    <value>全部摺疊</value>
+  </data>
+  <data name="ColName" xml:space="preserve">
+    <value>名稱</value>
+  </data>
+  <data name="ColPid" xml:space="preserve">
+    <value>PID</value>
+  </data>
+  <data name="ColDescription" xml:space="preserve">
+    <value>描述</value>
+  </data>
+  <data name="ColCpuPercent" xml:space="preserve">
+    <value>CPU %</value>
+  </data>
+  <data name="ColMemory" xml:space="preserve">
+    <value>記憶體</value>
+  </data>
+  <data name="ColCommit" xml:space="preserve">
+    <value>認可大小</value>
+  </data>
+  <data name="ColThreads" xml:space="preserve">
+    <value>執行緒</value>
+  </data>
+  <data name="ColHandles" xml:space="preserve">
+    <value>控制代碼</value>
+  </data>
+  <data name="ColPriority" xml:space="preserve">
+    <value>優先順序</value>
+  </data>
+  <data name="ColUser" xml:space="preserve">
+    <value>使用者</value>
+  </data>
+  <data name="ColSession" xml:space="preserve">
+    <value>工作階段</value>
+  </data>
+  <data name="ColPath" xml:space="preserve">
+    <value>路徑</value>
+  </data>
+  <data name="TabGeneral" xml:space="preserve">
+    <value>一般</value>
+  </data>
+  <data name="TabModules" xml:space="preserve">
+    <value>模組</value>
+  </data>
+  <data name="FieldProcess" xml:space="preserve">
+    <value>處理程序</value>
+  </data>
+  <data name="FieldParent" xml:space="preserve">
+    <value>父處理程序</value>
+  </data>
+  <data name="FieldCommandLine" xml:space="preserve">
+    <value>命令列</value>
+  </data>
+  <data name="FieldStarted" xml:space="preserve">
+    <value>啟動時間</value>
+  </data>
+  <data name="FieldArchitecture" xml:space="preserve">
+    <value>架構</value>
+  </data>
+  <data name="FieldElevated" xml:space="preserve">
+    <value>已提升權限</value>
+  </data>
+  <data name="FieldIntegrity" xml:space="preserve">
+    <value>完整性層級</value>
+  </data>
+  <data name="FieldCompanyVersion" xml:space="preserve">
+    <value>公司 / 版本</value>
+  </data>
+  <data name="ColTid" xml:space="preserve">
+    <value>TID</value>
+  </data>
+  <data name="ColStartAddress" xml:space="preserve">
+    <value>起始位址</value>
+  </data>
+  <data name="ColState" xml:space="preserve">
+    <value>狀態</value>
+  </data>
+  <data name="ColWaitReason" xml:space="preserve">
+    <value>等候原因</value>
+  </data>
+  <data name="ColBase" xml:space="preserve">
+    <value>基本</value>
+  </data>
+  <data name="ColCpuTime" xml:space="preserve">
+    <value>CPU 時間</value>
+  </data>
+  <data name="ColContextSwitches" xml:space="preserve">
+    <value>內容切換</value>
+  </data>
+  <data name="ColCreated" xml:space="preserve">
+    <value>建立時間</value>
+  </data>
+  <data name="ColBaseAddress" xml:space="preserve">
+    <value>基底位址</value>
+  </data>
+  <data name="ColSize" xml:space="preserve">
+    <value>大小</value>
+  </data>
+  <data name="ColCompany" xml:space="preserve">
+    <value>公司</value>
+  </data>
+  <data name="ColVersion" xml:space="preserve">
+    <value>版本</value>
+  </data>
+  <data name="ColHandle" xml:space="preserve">
+    <value>控制代碼</value>
+  </data>
+  <data name="ColType" xml:space="preserve">
+    <value>類型</value>
+  </data>
+  <data name="ColAccess" xml:space="preserve">
+    <value>存取權限</value>
+  </data>
+  <data name="HandleFilterPlaceholder" xml:space="preserve">
+    <value>依類型或名稱篩選</value>
+  </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>重新整理</value>
+  </data>
+  <data name="AffinityPrompt" xml:space="preserve">
+    <value>允許此處理程序在下列處理器上執行：</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>全選</value>
+  </data>
+  <data name="None" xml:space="preserve">
+    <value>全不選</value>
+  </data>
+  <data name="OK" xml:space="preserve">
+    <value>確定</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Appearance" xml:space="preserve">
+    <value>外觀</value>
+  </data>
+  <data name="UpdateSpeed" xml:space="preserve">
+    <value>更新速度</value>
+  </data>
+  <data name="TaskManager" xml:space="preserve">
+    <value>工作管理員</value>
+  </data>
+  <data name="ReplaceTaskManager" xml:space="preserve">
+    <value>取代 Windows 工作管理員 (Ctrl+Shift+Esc)</value>
+  </data>
+  <data name="UseThisProcX" xml:space="preserve">
+    <value>使用此 ProcX</value>
+  </data>
+  <data name="ReplaceNeedsAdmin" xml:space="preserve">
+    <value>變更此項目需要系統管理員權限，並會顯示 Windows 權限提示。</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>語言</value>
+  </data>
+  <data name="LanguageRestartHint" xml:space="preserve">
+    <value>變更語言後需重新啟動 ProcX 才會生效。</value>
+  </data>
+  <data name="StatusProcesses" xml:space="preserve">
+    <value>處理程序數：{0}</value>
+  </data>
+  <data name="StatusCpu" xml:space="preserve">
+    <value>CPU：{0:0}%</value>
+  </data>
+  <data name="ShowAllColumns" xml:space="preserve">
+    <value>顯示所有資料行</value>
+  </data>
+  <data name="TitleAdministrator" xml:space="preserve">
+    <value>ProcX（系統管理員）</value>
+  </data>
+  <data name="CriticalEndTitle" xml:space="preserve">
+    <value>結束重要處理程序？</value>
+  </data>
+  <data name="CriticalEndBody" xml:space="preserve">
+    <value>{0} (PID {1}) 是重要的系統處理程序。結束它會導致 Windows 無法使用或關機。
+
+仍要結束嗎？</value>
+  </data>
+  <data name="EndProcess" xml:space="preserve">
+    <value>結束處理程序</value>
+  </data>
+  <data name="EndTreeTitle" xml:space="preserve">
+    <value>結束處理程序樹狀結構？</value>
+  </data>
+  <data name="EndTreeBody" xml:space="preserve">
+    <value>要結束 {0} (PID {1}) 及其所有子處理程序嗎？將結束 {2} 個處理程序，未儲存的資料將會遺失。</value>
+  </data>
+  <data name="EndTreeCritical" xml:space="preserve">
+    <value>處理程序樹狀結構中包含重要的系統處理程序 ({0})。結束它們會導致 Windows 無法使用或關機。</value>
+  </data>
+  <data name="RealtimeTitle" xml:space="preserve">
+    <value>將 {0} 設為即時優先順序？</value>
+  </data>
+  <data name="RealtimeBodyElevated" xml:space="preserve">
+    <value>即時優先順序可能使滑鼠、鍵盤和磁碟驅動程式無法取得 CPU 時間，導致 Windows 當機。
+
+是否繼續？</value>
+  </data>
+  <data name="RealtimeBodyNotElevated" xml:space="preserve">
+    <value>即時優先順序需要系統管理員權限，否則 Windows 會改用「高」優先順序。
+
+是否繼續？</value>
+  </data>
+  <data name="SetRealtime" xml:space="preserve">
+    <value>設為即時</value>
+  </data>
+  <data name="ActionSetPriority" xml:space="preserve">
+    <value>設定 {0} 的優先順序</value>
+  </data>
+  <data name="ActionReadAffinity" xml:space="preserve">
+    <value>讀取 {0} 的同質性</value>
+  </data>
+  <data name="ActionSetAffinity" xml:space="preserve">
+    <value>設定 {0} 的同質性</value>
+  </data>
+  <data name="AccessDeniedTitle" xml:space="preserve">
+    <value>存取被拒</value>
+  </data>
+  <data name="AccessDeniedRestartBody" xml:space="preserve">
+    <value>無法{0}：存取被拒。
+
+是否以系統管理員身分重新啟動 ProcX 並重試？</value>
+  </data>
+  <data name="RestartAsAdmin" xml:space="preserve">
+    <value>以系統管理員身分重新啟動</value>
+  </data>
+  <data name="AccessDeniedProtectedBody" xml:space="preserve">
+    <value>無法{0}：即使使用系統管理員權限仍被拒絕存取。該處理程序受到保護。</value>
+  </data>
+  <data name="ProcessNotFoundTitle" xml:space="preserve">
+    <value>找不到處理程序</value>
+  </data>
+  <data name="ProcessExitedBody" xml:space="preserve">
+    <value>{0} 已結束。</value>
+  </data>
+  <data name="NotSupportedTitle" xml:space="preserve">
+    <value>不支援</value>
+  </data>
+  <data name="AffinityUnsupportedBody" xml:space="preserve">
+    <value>不支援在具有多個處理器群組（超過 64 個邏輯處理器）的系統上設定處理器同質性。</value>
+  </data>
+  <data name="OperationFailedTitle" xml:space="preserve">
+    <value>作業失敗</value>
+  </data>
+  <data name="OperationFailedBody" xml:space="preserve">
+    <value>無法{0}：{1}</value>
+  </data>
+  <data name="FailureLine" xml:space="preserve">
+    <value>• {0} (PID {1})：{2}</value>
+  </data>
+  <data name="FailureMore" xml:space="preserve">
+    <value>…另有 {0} 個。</value>
+  </data>
+  <data name="FailureAccessDenied" xml:space="preserve">
+    <value>存取被拒</value>
+  </data>
+  <data name="FailureRestartBody" xml:space="preserve">
+    <value>{0}
+
+是否以系統管理員身分重新啟動 ProcX 並重試？</value>
+  </data>
+  <data name="CouldNotEndTitle" xml:space="preserve">
+    <value>無法結束處理程序</value>
+  </data>
+  <data name="ParentNonExistent" xml:space="preserve">
+    <value>不存在的處理程序 ({0})</value>
+  </data>
+  <data name="DetailsAccessDenied" xml:space="preserve">
+    <value>存取被拒。請以系統管理員身分執行 ProcX 以檢視此資訊。</value>
+  </data>
+  <data name="DetailsProcessExited" xml:space="preserve">
+    <value>該處理程序已結束。</value>
+  </data>
+  <data name="AffinityTitle" xml:space="preserve">
+    <value>處理器同質性：{0}</value>
+  </data>
+  <data name="IntervalSeconds" xml:space="preserve">
+    <value>{0} 秒</value>
+  </data>
+  <data name="ReplacementDisabled" xml:space="preserve">
+    <value>Windows 會開啟其內建的工作管理員。</value>
+  </data>
+  <data name="ReplacementEnabled" xml:space="preserve">
+    <value>Ctrl+Shift+Esc 和 taskmgr.exe 會開啟 ProcX。</value>
+  </data>
+  <data name="ReplacementOther" xml:space="preserve">
+    <value>工作管理員已被其他程式取代：{0}</value>
+  </data>
+  <data name="ReplacementBroken" xml:space="preserve">
+    <value>工作管理員已被取代為一個不再存在的檔案 ({0})，因此完全無法啟動。請選擇「使用此 ProcX」或關閉該選項。</value>
+  </data>
+  <data name="ReplacementBrokenTitle" xml:space="preserve">
+    <value>工作管理員取代設定已損毀</value>
+  </data>
+  <data name="ReplacementBrokenBody" xml:space="preserve">
+    <value>Windows 被設定為開啟 {0} 來取代工作管理員，但該檔案已不存在，因此按 Ctrl+Shift+Esc 沒有任何反應。
+
+是否將其指向目前這份 ProcX？</value>
+  </data>
+  <data name="Repair" xml:space="preserve">
+    <value>修復</value>
+  </data>
+  <data name="ReplacementChangeFailedTitle" xml:space="preserve">
+    <value>無法變更工作管理員取代設定</value>
+  </data>
+  <data name="ReplacementNeedsAdminBody" xml:space="preserve">
+    <value>變更此設定需要系統管理員權限。</value>
+  </data>
+  <data name="ReplacementNoEffectBody" xml:space="preserve">
+    <value>變更未生效。Windows 可能封鎖了對登錄的寫入。</value>
+  </data>
+  <data name="ReplacementConfirmTitle" xml:space="preserve">
+    <value>取代 Windows 工作管理員？</value>
+  </data>
+  <data name="ReplacementConfirmBody" xml:space="preserve">
+    <value>Ctrl+Shift+Esc、工作列選單和 taskmgr.exe 會開啟 ProcX，而不是 Windows 工作管理員；啟用期間無法啟動 Windows 工作管理員。
+
+此操作需要系統管理員權限。如果移動或刪除 ProcX，工作管理員將無法開啟，直到關閉此選項或修復它（ProcX 會在啟動時提示修復）。</value>
+  </data>
+  <data name="Replace" xml:space="preserve">
+    <value>取代</value>
+  </data>
+  <data name="AppTheme_System" xml:space="preserve">
+    <value>跟隨系統</value>
+  </data>
+  <data name="AppTheme_Light" xml:space="preserve">
+    <value>淺色</value>
+  </data>
+  <data name="AppTheme_Dark" xml:space="preserve">
+    <value>深色</value>
+  </data>
+  <data name="AppLanguage_System" xml:space="preserve">
+    <value>跟隨系統</value>
+  </data>
+  <data name="AppLanguage_English" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="AppLanguage_SimplifiedChinese" xml:space="preserve">
+    <value>简体中文</value>
+  </data>
+  <data name="AppLanguage_TraditionalChinese" xml:space="preserve">
+    <value>繁體中文</value>
+  </data>
+</root>
